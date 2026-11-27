@@ -1,0 +1,1950 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>หัดเขียนภาษาจีนกลาง (练写汉字与拼音)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600;700&family=Noto+Serif+SC:wght@400;600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f4f7fb;
+  --card: #ffffff;
+  --ink: #1e293b;
+  --muted: #64748b;
+  --rule: #cbd5e1;
+  --margin: #fca5a5;
+  --num-c: #059669;
+  --init-c: #2563eb;
+  --fin-c: #7c3aed;
+  --stroke-c: #d97706;
+  --radical-c: #dc2626;
+  --hanzi-c: #0284c7;
+  --btn: #1e293b;
+  --btnt: #ffffff;
+  --ok: #059669;
+  --bad: #dc2626;
+  --cn-font: "Kaiti", "STKaiti", "KaiTi", "Noto Serif SC";
+  --ui-font: "Sarabun";
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+:root[data-theme="dark"] {
+  --paper: #0f172a;
+  --card: #1e293b;
+  --ink: #f1f5f9;
+  --muted: #94a3b8;
+  --rule: #334155;
+  --margin: #7f1d1d;
+  --num-c: #34d399;
+  --init-c: #60a5fa;
+  --fin-c: #a78bfa;
+  --stroke-c: #fbbf24;
+  --radical-c: #f87171;
+  --hanzi-c: #38bdf8;
+  --btn: #38bdf8;
+  --btnt: #0f172a;
+  --ok: #34d399;
+  --bad: #f87171;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 17px/1.6 var(--ui-font), system-ui, -apple-system, sans-serif;
+  background-image: linear-gradient(90deg, transparent 28px, var(--margin) 28px, var(--margin) 29.5px, transparent 29.5px);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 20px 16px 56px 42px;
+}
+
+/* ส่วนหัวและการตั้งค่า */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+h1 {
+  font-size: 26px;
+  margin: 0;
+  line-height: 1.25;
+  font-weight: 700;
+}
+.sub {
+  color: var(--muted);
+  font-size: 15px;
+  margin: 4px 0 0;
+}
+.top-controls {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.control-pill {
+  background: var(--card);
+  border: 1.5px solid var(--rule);
+  border-radius: 10px;
+  padding: 6px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--ink);
+}
+.control-pill select {
+  font: inherit;
+  color: var(--ink);
+  background: transparent;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+}
+.theme-btn {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--card);
+  color: var(--ink);
+  border: 1.5px solid var(--rule);
+  border-radius: 10px;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.theme-btn:hover { border-color: var(--btn); }
+
+/* แท็บหมวดหมู่ 5 หมวด */
+.tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.tabs button {
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border: 1.5px solid var(--rule);
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.tabs button[aria-selected="true"] {
+  background: var(--btn);
+  color: var(--btnt);
+  border-color: var(--btn);
+}
+button:focus-visible {
+  outline: 3px solid var(--hanzi-c);
+  outline-offset: 2px;
+}
+
+/* กระดานฝึกเขียน + ตารางคัดจีน (田字格) */
+.pad {
+  background: var(--card);
+  border: 1.5px solid var(--rule);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  margin-bottom: 22px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+.stage {
+  position: relative;
+  width: 330px;
+  max-width: 100%;
+  aspect-ratio: 1;
+  border-radius: 14px;
+  border: 2px solid #ef4444;
+  overflow: hidden;
+  background: var(--card);
+  touch-action: none;
+  flex-shrink: 0;
+}
+.tianzige {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.35;
+}
+.tianzige::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  border-top: 1.5px dashed #ef4444;
+}
+.tianzige::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  border-left: 1.5px dashed #ef4444;
+}
+.tianzige svg {
+  width: 100%;
+  height: 100%;
+}
+.stage.no-grid .tianzige { display: none; }
+
+/* เส้นบรรทัดพินอินสี่เส้น (四线三格) เมื่อฝึกพินอิน */
+.stage.pinyin-mode {
+  border-color: #3b82f6;
+}
+.stage.pinyin-mode .tianzige {
+  display: none;
+}
+.pinyin-lines {
+  display: none;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.stage.pinyin-mode:not(.no-grid) .pinyin-lines {
+  display: block;
+}
+.pinyin-lines span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1.5px dashed #3b82f6;
+  opacity: 0.4;
+}
+.pinyin-lines span:nth-child(1) { top: 22%; }
+.pinyin-lines span:nth-child(2) { top: 41%; }
+.pinyin-lines span:nth-child(3) { top: 62%; border-top-style: solid; opacity: 0.55; }
+.pinyin-lines span:nth-child(4) { top: 81%; }
+
+.ghost {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--rule);
+  opacity: 0.68;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--cn-font), "Noto Sans SC", serif;
+  font-weight: 400;
+  transition: opacity 0.15s;
+}
+.stage.pinyin-mode .ghost {
+  font-family: "Sarabun", system-ui, sans-serif;
+  font-weight: 600;
+  padding-bottom: 4%;
+}
+.ghost.off { opacity: 0; }
+#dm { pointer-events: none; z-index: 1; }
+#cv {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+  z-index: 2;
+}
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#pen {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border-radius: 50%;
+  background: #f97316;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 5px rgba(249, 115, 22, 0.32);
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* ข้อมูลตัวอักษรและปุ่มควบคุม */
+.info {
+  flex: 1;
+  min-width: 240px;
+}
+.info .big {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.3;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.cn-head {
+  font-family: var(--cn-font), "Noto Sans SC", serif;
+  font-size: 38px;
+}
+.stage.pinyin-mode ~ .info .cn-head {
+  font-family: "Sarabun", system-ui, sans-serif;
+}
+.pinyin-tag {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--hanzi-c);
+  background: rgba(37, 99, 235, 0.1);
+  padding: 2px 10px;
+  border-radius: 8px;
+}
+.nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--rule);
+}
+.nav-btn {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: 1.5px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  transition: 0.15s;
+}
+.nav-btn:hover:not(:disabled) {
+  border-color: var(--btn);
+  background: var(--card);
+}
+.nav-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+.nav-pos {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.info p {
+  margin: 6px 0 12px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+/* กล่องวรรณยุกต์จีน 4 เสียง สำหรับแท็บสระพินอิน */
+.tone-strip {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.tone-chip {
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: 1.5px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  transition: 0.15s;
+}
+.tone-chip:hover {
+  border-color: var(--fin-c);
+  color: var(--fin-c);
+}
+.tone-chip.active-tone {
+  background: var(--fin-c);
+  color: #ffffff;
+  border-color: var(--fin-c);
+}
+
+.acts {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.acts button {
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--btn);
+  background: var(--btn);
+  color: var(--btnt);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.acts button:hover { opacity: 0.92; transform: translateY(-1px); }
+.acts button:active { transform: translateY(0); }
+.acts button.speak-btn {
+  background: #059669;
+  border-color: #059669;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.acts button.alt {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--rule);
+}
+.acts button.alt:hover { border-color: var(--ink); }
+
+.acts button.rec-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 10px;
+  padding: 8px 14px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1.5px dashed var(--muted);
+}
+.acts button.rec-btn:hover {
+  border-color: var(--btn);
+  background: var(--card);
+}
+.rec-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.acts button.rec-btn.rec-active {
+  background: var(--ink);
+  border: 1.5px solid var(--ink);
+  color: var(--card);
+}
+:root[data-theme="dark"] .acts button.rec-btn.rec-active {
+  background: var(--btn);
+  border-color: var(--btn);
+  color: var(--btnt);
+}
+
+.rec-box {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1.5px dashed var(--btn);
+  background: rgba(148, 163, 184, 0.08);
+}
+.rec-box p {
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: var(--ink);
+}
+.rec-box textarea {
+  width: 100%;
+  height: 82px;
+  font: 12px/1.45 monospace;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  resize: vertical;
+  margin-top: 10px;
+}
+
+/* คำอธิบายสี */
+.legend {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0 0 12px;
+  align-items: center;
+}
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+.mint-pill-icon {
+  display: inline-block;
+  width: 14px;
+  height: 5px;
+  border-radius: 99px;
+  background: #10b981;
+  box-shadow: 0 0 6px rgba(16, 185, 129, 0.75);
+  margin-right: 5px;
+  vertical-align: middle;
+}
+
+/* ตารางตัวอักษรจีนและพินอิน */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  gap: 8px;
+}
+.grid button {
+  position: relative;
+  font: inherit;
+  background: var(--card);
+  color: var(--ink);
+  border: 1.5px solid var(--rule);
+  border-left-width: 5px;
+  border-radius: 10px;
+  padding: 8px 4px 6px;
+  cursor: pointer;
+  text-align: center;
+  line-height: 1.25;
+  transition: transform 0.1s, border-color 0.15s;
+}
+.grid button:hover { transform: translateY(-2px); }
+.grid button b {
+  display: block;
+  font-family: var(--cn-font), "Noto Sans SC", serif;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+.grid.py-grid button b {
+  font-family: "Sarabun", system-ui, sans-serif;
+  font-size: 26px;
+}
+.grid button .py {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--hanzi-c);
+}
+.grid button small {
+  font-size: 12px;
+  color: var(--muted);
+  display: block;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.grid button.sel {
+  outline: 3px solid var(--btn);
+  outline-offset: 1px;
+}
+.grid button.has-guide::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 14px;
+  height: 4.5px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #34d399, #10b981);
+  box-shadow: 0 0 7px rgba(16, 185, 129, 0.85);
+}
+
+/* แถบสีแยกหมวดหมู่และฐานเสียง */
+.c-num { border-left-color: var(--num-c) !important; }
+.c-stroke { border-left-color: var(--stroke-c) !important; }
+.c-radical { border-left-color: var(--radical-c) !important; }
+.c-hanzi { border-left-color: var(--hanzi-c) !important; }
+
+/* สีกลุ่มฐานเสียงพยัญชนะพินอิน */
+.g-labial { border-left-color: #f59e0b !important; }     /* ริมฝีปาก b p m f */
+.g-alveolar { border-left-color: #10b981 !important; }   /* ปลายลิ้นดุนเหงือก d t n l */
+.g-velar { border-left-color: #3b82f6 !important; }      /* โคนลิ้น g k h */
+.g-palatal { border-left-color: #8b5cf6 !important; }    /* เพดานแข็ง j q x */
+.g-retroflex { border-left-color: #ef4444 !important; }  /* ลิ้นม้วน zh ch sh r */
+.g-dental { border-left-color: #ec4899 !important; }     /* ปลายลิ้นแตะไรฟัน z c s */
+.g-semi { border-left-color: #64748b !important; }       /* กึ่งสระ y w */
+/* สีกลุ่มสระพินอิน 4 หมวดย่อยมาตรฐาน (汉语拼音方案) */
+.v-simple { border-left-color: #10b981 !important; }     /* สระเดี่ยว 6 */
+.v-compound { border-left-color: #3b82f6 !important; }   /* สระประสม 9 (รวม er) */
+.v-front-nasal { border-left-color: #8b5cf6 !important; }/* สระนาสิกหน้า 5 */
+.v-back-nasal { border-left-color: #ec4899 !important; } /* สระนาสิกหลัง 4 */
+
+/* กล่องแถบคำอธิบายและกฎลำดับขีด */
+.rule-box {
+  background: var(--card);
+  border: 1.5px solid var(--rule);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+.rule-box h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+.rule-list {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 14px;
+  color: var(--muted);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 4px 16px;
+}
+.sub-heading {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 18px 0 10px;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.note {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0 0 12px;
+}
+[hidden] { display: none !important; }
+
+@media (max-width: 600px) {
+  .pad { justify-content: center; padding: 14px; }
+  .stage { width: 300px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="top-bar">
+    <div>
+      <h1>หัดเขียนภาษาจีนกลาง (练写汉字与拼音)</h1>
+      <p class="sub">แยกหมวดตัวเลข พยัญชนะ สระพินอิน ขีดพื้นฐาน และอักษรจีน พร้อมเสียงอ่านจริง</p>
+    </div>
+    <div class="top-controls">
+      <a class="theme-btn" href="join.html" style="text-decoration:none" onclick="location.href=/[?&]from=ex\b/.test(location.search)?'exercises.html':'join.html';return false">← กลับ</a>
+      <label class="control-pill" title="เลือกรูปแบบตัวอักษรจีน">
+        <span>ฟอนต์จีน:</span>
+        <select id="fontSel">
+          <option value="Kaiti" selected>Kaiti (楷体 ลายมือมาตรฐาน)</option>
+          <option value="Noto Sans SC">Noto Sans SC (黑体 ตัวพิมพ์ทันสมัย)</option>
+          <option value="Noto Serif SC">Noto Serif SC (宋体 ตัวพิมพ์หนังสือ)</option>
+        </select>
+      </label>
+      <label class="control-pill" title="ปรับขนาดเส้นพู่กัน/ปากกา">
+        <span>เส้น:</span>
+        <select id="brushSel">
+          <option value="7">เล็ก</option>
+          <option value="11" selected>กลาง</option>
+          <option value="15">หนา</option>
+        </select>
+      </label>
+      <button id="gridBtn" class="theme-btn" title="เปิด/ปิดเส้นตารางคัดจีน">ซ่อนตาราง</button>
+      <button id="themeBtn" class="theme-btn" title="สลับโหมดสว่าง/มืด">โหมดมืด</button>
+    </div>
+  </div>
+
+  <!-- แท็บหมวดหมู่ 5 หมวด -->
+  <div class="tabs" role="tablist" id="tabs">
+    <button role="tab" data-t="n" aria-selected="true">ตัวเลขจีน (14 ตัว)</button>
+    <button role="tab" data-t="i" aria-selected="false">พยัญชนะพินอิน (23 เสียง)</button>
+    <button role="tab" data-t="f" aria-selected="false">สระพินอิน (24 เสียง)</button>
+    <button role="tab" data-t="sr" aria-selected="false">ขีดพื้นฐาน &amp; หมวดนำ (20 ตัว)</button>
+    <button role="tab" data-t="h" aria-selected="false">อักษรจีนพื้นฐาน (20 ตัว)</button>
+  </div>
+
+  <!-- กระดานฝึกเขียน -->
+  <section class="pad" id="pad">
+    <div class="stage" id="stage">
+      <div class="tianzige" aria-hidden="true">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+          <line x1="0" y1="0" x2="100" y2="100" stroke="#ef4444" stroke-width="0.6" stroke-dasharray="2,2" />
+          <line x1="100" y1="0" x2="0" y2="100" stroke="#ef4444" stroke-width="0.6" stroke-dasharray="2,2" />
+        </svg>
+      </div>
+      <div class="pinyin-lines" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div class="ghost" id="ghost"></div>
+      <canvas id="dm"></canvas>
+      <div id="pen" hidden></div>
+      <canvas id="cv"></canvas>
+    </div>
+    <div class="info">
+      <div class="nav-row">
+        <button id="prevBtn" class="nav-btn" title="ตัวก่อนหน้า (ลูกศรซ้าย)">◀ ก่อนหน้า</button>
+        <span class="nav-pos" id="navPos">1 / 14</span>
+        <button id="nextBtn" class="nav-btn" title="ตัวถัดไป (ลูกศรขวา)">ถัดไป ▶</button>
+      </div>
+      <div class="big" id="ttl"></div>
+      <p id="desc"></p>
+
+      <!-- แถบเลือกวรรณยุกต์จีน 4 เสียง (แสดงเฉพาะแท็บสระพินอิน) -->
+      <div class="tone-strip" id="toneStrip" hidden></div>
+
+      <div class="acts">
+        <button id="speakBtn" class="speak-btn" title="ฟังเสียงอ่านภาษาจีนกลาง">🔊 ออกเสียง</button>
+        <button id="demo">ดูวิธีเขียน</button>
+        <button id="clr" class="alt">ล้างกระดาน</button>
+        <button id="gh" class="alt">ซ่อนตัวจาง</button>
+        <button id="recToggle" class="rec-btn">
+          <svg class="rec-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+          <span id="recLabel">บันทึกเส้นทางเอง</span>
+        </button>
+      </div>
+
+      <div class="rec-box" id="recBox" hidden>
+        <p><b>โหมดบันทึกลำดับขีด:</b> ลากเส้นทีละขีดตามลำดับที่ถูกต้อง ระบบจะ <b>ดัดเส้นตรงและส่วนโค้งให้อัตโนมัติ</b> พร้อมบันทึกหมายเลขขีด</p>
+        <div class="acts">
+          <label class="control-pill" title="ตัวช่วยลดมือสั่นเวลาใช้เมาส์">
+            <span>กันสั่น:</span>
+            <select id="stabSel">
+              <option value="0">ปิด</option>
+              <option value="14">ปานกลาง</option>
+              <option value="24" selected>สูง (นิ่งกริบ)</option>
+            </select>
+          </label>
+          <button id="recUndo" class="alt">ย้อนกลับ 1 ขีด</button>
+          <button id="recClear" class="alt">ล้างเส้นที่บันทึก</button>
+          <button id="recTest" class="alt">ทดสอบลำดับขีด</button>
+          <button id="recCopy" class="alt">คัดลอกโค้ด</button>
+          <button id="recExport">ส่งออกไฟล์สำหรับผู้เรียน (.html)</button>
+        </div>
+        <textarea id="recOut" readonly placeholder="เมื่อลากเส้นแล้ว โค้ดพิกัดจะปรากฏที่นี่..."></textarea>
+      </div>
+
+      <div class="legend" style="margin: 14px 0 0;">
+        <span><i class="dot" style="background:#10b981;"></i>จุดเริ่มขีด</span>
+        <span><i class="dot" style="background:#ef4444;border-radius:2px;"></i>ลูกศร = จุดจบ</span>
+        <span><i class="mint-pill-icon"></i>มีลำดับขีดมาตรฐานแล้ว</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- แท็บ 1: ตัวเลขจีน 0-10, ร้อย, พัน, หมื่น -->
+  <section id="pn">
+    <div class="rule-box">
+      <h3>ตัวเลขภาษาจีนกลาง (数字 Shùzì)</h3>
+      <p class="note" style="margin:0;">ตัวเลขจีนใช้ระบบฐาน 10 คล้ายภาษาไทย สามารถนำตัวเลข 1–9 มาวางหน้า 十 (สิบ), 百 (ร้อย), 千 (พัน), 万 (หมื่น) เพื่อผสมจำนวนได้ทันที</p>
+    </div>
+    <div class="grid" id="gn"></div>
+  </section>
+
+  <!-- แท็บ 2: พยัญชนะพินอิน 23 เสียง -->
+  <section id="pi" hidden>
+    <div class="legend">
+      <span><i class="dot" style="background:#f59e0b;"></i>ริมฝีปาก (b p m f)</span>
+      <span><i class="dot" style="background:#10b981;"></i>ปลายลิ้น (d t n l)</span>
+      <span><i class="dot" style="background:#3b82f6;"></i>โคนลิ้น (g k h)</span>
+      <span><i class="dot" style="background:#8b5cf6;"></i>เพดานแข็ง (j q x)</span>
+      <span><i class="dot" style="background:#ef4444;"></i>ลิ้นม้วน (zh ch sh r)</span>
+      <span><i class="dot" style="background:#ec4899;"></i>ไรฟัน (z c s)</span>
+      <span><i class="dot" style="background:#64748b;"></i>กึ่งสระ (y w)</span>
+    </div>
+    <div class="grid py-grid" id="gi"></div>
+  </section>
+
+  <!-- แท็บ 3: สระพินอิน 24 เสียง (แบ่ง 4 กลุ่มมาตรฐาน) -->
+  <section id="pf" hidden>
+    <div class="legend">
+      <span><i class="dot" style="background:#10b981;"></i>สระเดี่ยว (6 เสียง)</span>
+      <span><i class="dot" style="background:#3b82f6;"></i>สระประสม (9 เสียง)</span>
+      <span><i class="dot" style="background:#8b5cf6;"></i>สระนาสิกหน้า (5 เสียง)</span>
+      <span><i class="dot" style="background:#ec4899;"></i>สระนาสิกหลัง (4 เสียง)</span>
+    </div>
+    <div class="rule-box" style="padding:10px 14px;">
+      <p class="note" style="margin:0;"><b>กฎวางวรรณยุกต์พินอิน (标调规则):</b> มี <b>a</b> ใส่บน a → ไม่มี a หา <b>o</b> หรือ <b>e</b> → เจอ <b>iu / ui</b> ใส่บนตัวหลังสุดเสมอ (เช่น <b>iū, uī</b>) และคงจุดบน <b>ü</b> เสมอ</p>
+    </div>
+    <div class="grid py-grid" id="gf"></div>
+  </section>
+
+  <!-- แท็บ 4: ขีดพื้นฐาน & หมวดนำ -->
+  <section id="psr" hidden>
+    <div class="sub-heading">1. ขีดพื้นฐาน 8 ขีด (基本笔画 Jīběn Bǐhuà)</div>
+    <div class="grid" id="gs"></div>
+    <div class="sub-heading">2. หมวดนำ / รากศัพท์สำคัญ 12 ตัว (常用部首 Chángyòng Bùshǒu)</div>
+    <div class="grid" id="gr"></div>
+  </section>
+
+  <!-- แท็บ 5: อักษรจีนพื้นฐาน 20 ตัว -->
+  <section id="ph" hidden>
+    <div class="rule-box">
+      <h3>กฎลำดับขีดมาตรฐาน 6 ข้อ (笔顺规则)</h3>
+      <ul class="rule-list">
+        <li>1. ขวางก่อนตั้ง (先横后竖) เช่น 十, 土</li>
+        <li>2. ตวัดซ้ายก่อนลากขวา (先撇后捺) เช่น 人, 八, 大</li>
+        <li>3. บนลงล่าง (从上到下) เช่น 二, 三, 学</li>
+        <li>4. ซ้ายไปขวา (从左到右) เช่น 你, 好, 汉, 语</li>
+        <li>5. นอกเข้าใน ก่อนปิดกรอบ (先外后内再封口) เช่น 国, 田</li>
+        <li>6. กลางก่อนซ้ายขวา (先中间后两边) เช่น 小, 山, 水</li>
+      </ul>
+    </div>
+    <div class="grid" id="gh_grid"></div>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+/* ฟังก์ชันวางเครื่องหมายวรรณยุกต์พินอินอัตโนมัติตามหลักวิชาการ 100% (标调规则) */
+const TONE_MAP = {
+  a: ["ā", "á", "ǎ", "à"],
+  o: ["ō", "ó", "ǒ", "ò"],
+  e: ["ē", "é", "ě", "è"],
+  i: ["ī", "í", "ǐ", "ì"],
+  u: ["ū", "ú", "ǔ", "ù"],
+  ü: ["ǖ", "ǘ", "ǚ", "ǜ"]
+};
+
+function applyPinyinTone(finalStr, toneIdx) {
+  let targetIdx = -1;
+  if (finalStr.includes("a")) {
+    targetIdx = finalStr.indexOf("a");
+  } else if (finalStr.includes("o")) {
+    targetIdx = finalStr.indexOf("o");
+  } else if (finalStr.includes("e")) {
+    targetIdx = finalStr.indexOf("e");
+  } else if (finalStr.includes("iu")) {
+    targetIdx = finalStr.indexOf("u"); // กรณี iu ใส่บนตัวหลัง (u)
+  } else if (finalStr.includes("ui")) {
+    targetIdx = finalStr.indexOf("i"); // กรณี ui ใส่บนตัวหลัง (i)
+  } else {
+    for (const v of ["i", "u", "ü"]) {
+      if (finalStr.includes(v)) {
+        targetIdx = finalStr.indexOf(v);
+        break;
+      }
+    }
+  }
+  if (targetIdx === -1) return finalStr;
+  const ch = finalStr[targetIdx];
+  const marked = TONE_MAP[ch] ? TONE_MAP[ch][toneIdx] : ch;
+  return finalStr.slice(0, targetIdx) + marked + finalStr.slice(targetIdx + 1);
+}
+
+/* 1. ข้อมูลตัวเลขจีน 14 ตัว (0-10, 百, 千, 万) */
+const NUMBERS = [
+  { text: "零", speak: "零", pinyin: "líng", thai: "หลิง", name: "เลข 0 (ศูนย์)", strokes: 13, meaning: "เลขศูนย์: ฝน 雨 ด้านบน -> 令 ด้านล่าง", cls: "c-num" },
+  { text: "一", speak: "一", pinyin: "yī", thai: "อี", name: "เลข 1 (หนึ่ง)", strokes: 1, meaning: "ขีดขวาง 1 เส้น จากซ้ายไปขวา", cls: "c-num" },
+  { text: "二", speak: "二", pinyin: "èr", thai: "เอ้อร์", name: "เลข 2 (สอง)", strokes: 2, meaning: "ขีดขวาง 2 เส้น บนสั้น ล่างยาว", cls: "c-num" },
+  { text: "三", speak: "三", pinyin: "sān", thai: "ซาน", name: "เลข 3 (สาม)", strokes: 3, meaning: "ขีดขวาง 3 เส้น บนลงล่าง", cls: "c-num" },
+  { text: "四", speak: "四", pinyin: "sì", thai: "ซื่อ", name: "เลข 4 (สี่)", strokes: 5, meaning: "กรอบซ้าย -> ขวางหัก -> ตวัดซ้ายในกรอบ -> ตั้งโค้งในกรอบ -> ปิดล่าง", cls: "c-num" },
+  { text: "五", speak: "五", pinyin: "wǔ", thai: "อู่", name: "เลข 5 (ห้า)", strokes: 4, meaning: "ขวางบน -> ตั้งเฉียง -> ขวางหัก -> ขวางล่าง", cls: "c-num" },
+  { text: "六", speak: "六", pinyin: "liù", thai: "ลิ่ว", name: "เลข 6 (หก)", strokes: 4, meaning: "จุดบน -> ขวาง -> ตวัดซ้าย -> จุดขวา", cls: "c-num" },
+  { text: "七", speak: "七", pinyin: "qī", thai: "ชี", name: "เลข 7 (เจ็ด)", strokes: 2, meaning: "ขวางเฉียงขึ้น -> ตั้งโค้งตวัดขอ", cls: "c-num" },
+  { text: "八", speak: "八", pinyin: "bā", thai: "ปา", name: "เลข 8 (แปด)", strokes: 2, meaning: "ตวัดซ้ายก่อน ลากขวาตาม", cls: "c-num" },
+  { text: "九", speak: "九", pinyin: "jiǔ", thai: "จิ่ว", name: "เลข 9 (เก้า)", strokes: 2, meaning: "ข้อยกเว้น: ตวัดซ้าย (丿) ก่อน -> ขวางหักตวัดขอ (乙)", cls: "c-num" },
+  { text: "十", speak: "十", pinyin: "shí", thai: "สือ", name: "เลข 10 (สิบ)", strokes: 2, meaning: "ขวางก่อนตั้ง (先横后竖)", cls: "c-num" },
+  { text: "百", speak: "一百", pinyin: "bǎi", thai: "ไป่", name: "100 (ร้อย)", strokes: 6, meaning: "ขวางบน -> ตวัดซ้าย -> กรอบ 白 ด้านล่าง", cls: "c-num" },
+  { text: "千", speak: "一千", pinyin: "qiān", thai: "เชียน", name: "1,000 (พัน)", strokes: 3, meaning: "ตวัดซ้ายบน -> ขวาง -> ตั้งตรงกลาง", cls: "c-num" },
+  { text: "万", speak: "一万", pinyin: "wàn", thai: "ว่าน", name: "10,000 (หมื่น)", strokes: 3, meaning: "ข้อยกเว้น: ขวาง (一) -> ขวางหักขอ (𠃌) -> ตวัดซ้าย (丿)", cls: "c-num" }
+];
+
+/* 2. ข้อมูลพยัญชนะพินอิน 23 เสียง (声母 Shēngmǔ) */
+const INITIALS = [
+  { text: "b", speak: "玻", thai: "ปัว", name: "พยัญชนะ b", isPinyin: true, meaning: "เสียงริมฝีปาก ไม่พ่นลม (คล้าย ป)", cls: "g-labial" },
+  { text: "p", speak: "坡", thai: "พัว", name: "พยัญชนะ p", isPinyin: true, meaning: "เสียงริมฝีปาก พ่นลมแรง (คล้าย พ)", cls: "g-labial" },
+  { text: "m", speak: "摸", thai: "มัว", name: "พยัญชนะ m", isPinyin: true, meaning: "เสียงริมฝีปากขึ้นจมูก (คล้าย ม)", cls: "g-labial" },
+  { text: "f", speak: "佛", thai: "ฟัว", name: "พยัญชนะ f", isPinyin: true, meaning: "เสียงริมฝีปากล่างแตะฟันบน (คล้าย ฟ)", cls: "g-labial" },
+  { text: "d", speak: "得", thai: "เตอ", name: "พยัญชนะ d", isPinyin: true, meaning: "ปลายลิ้นดุนปุ่มเหงือก ไม่พ่นลม (คล้าย ต)", cls: "g-alveolar" },
+  { text: "t", speak: "特", thai: "เทอ", name: "พยัญชนะ t", isPinyin: true, meaning: "ปลายลิ้นดุนปุ่มเหงือก พ่นลม (คล้าย ท)", cls: "g-alveolar" },
+  { text: "n", speak: "讷", thai: "เนอ", name: "พยัญชนะ n", isPinyin: true, meaning: "ปลายลิ้นดุนปุ่มเหงือกขึ้นจมูก (คล้าย น)", cls: "g-alveolar" },
+  { text: "l", speak: "勒", thai: "เลอ", name: "พยัญชนะ l", isPinyin: true, meaning: "ปลายลิ้นดุนปุ่มเหงือกปล่อยลมข้างลิ้น (คล้าย ล)", cls: "g-alveolar" },
+  { text: "g", speak: "哥", thai: "เกอ", name: "พยัญชนะ g", isPinyin: true, meaning: "โคนลิ้น ไม่พ่นลม (คล้าย ก)", cls: "g-velar" },
+  { text: "k", speak: "科", thai: "เคอ", name: "พยัญชนะ k", isPinyin: true, meaning: "โคนลิ้น พ่นลมแรง (คล้าย ค)", cls: "g-velar" },
+  { text: "h", speak: "喝", thai: "เฮอ", name: "พยัญชนะ h", isPinyin: true, meaning: "โคนลิ้น เสียดแทรกในลำคอ (คล้าย ฮ)", cls: "g-velar" },
+  { text: "j", speak: "基", thai: "จี", name: "พยัญชนะ j", isPinyin: true, meaning: "ลิ้นส่วนหน้าแตะเพดานแข็ง ไม่พ่นลม (คล้าย จ)", cls: "g-palatal" },
+  { text: "q", speak: "欺", thai: "ชี", name: "พยัญชนะ q", isPinyin: true, meaning: "ลิ้นส่วนหน้าแตะเพดานแข็ง พ่นลม (คล้าย ช)", cls: "g-palatal" },
+  { text: "x", speak: "希", thai: "ซี", name: "พยัญชนะ x", isPinyin: true, meaning: "ลิ้นส่วนหน้าใกล้เพดานแข็ง เสียดแทรก (คล้าย ซ)", cls: "g-palatal" },
+  { text: "zh", speak: "知", thai: "จือ", name: "พยัญชนะ zh", isPinyin: true, meaning: "ม้วนปลายลิ้นแตะเพดานแข็ง ไม่พ่นลม", cls: "g-retroflex" },
+  { text: "ch", speak: "吃", thai: "ชือ", name: "พยัญชนะ ch", isPinyin: true, meaning: "ม้วนปลายลิ้นแตะเพดานแข็ง พ่นลม", cls: "g-retroflex" },
+  { text: "sh", speak: "诗", thai: "ซือ", name: "พยัญชนะ sh", isPinyin: true, meaning: "ม้วนปลายลิ้น เสียดแทรก", cls: "g-retroflex" },
+  { text: "r", speak: "日", thai: "ยรือ", name: "พยัญชนะ r", isPinyin: true, meaning: "ม้วนปลายลิ้น เสียงก้อง (คล้าย ย+ร)", cls: "g-retroflex" },
+  { text: "z", speak: "资", thai: "จือ", name: "พยัญชนะ z", isPinyin: true, meaning: "ปลายลิ้นแตะหลังฟันล่าง ไม่ม้วนลิ้น ไม่พ่นลม", cls: "g-dental" },
+  { text: "c", speak: "雌", thai: "ชือ", name: "พยัญชนะ c", isPinyin: true, meaning: "ปลายลิ้นแตะหลังฟันล่าง ไม่ม้วนลิ้น พ่นลม", cls: "g-dental" },
+  { text: "s", speak: "思", thai: "ซือ", name: "พยัญชนะ s", isPinyin: true, meaning: "ปลายลิ้นใกล้หลังฟันล่าง ไม่ม้วนลิ้น เสียดแทรก", cls: "g-dental" },
+  { text: "y", speak: "衣", thai: "อี", name: "กึ่งสระ y", isPinyin: true, meaning: "เสียงกึ่งสระ อี (ใช้แทน i เมื่อขึ้นต้นพยางค์)", cls: "g-semi" },
+  { text: "w", speak: "乌", thai: "อู", name: "กึ่งสระ w", isPinyin: true, meaning: "เสียงกึ่งสระ อู (ใช้แทน u เมื่อขึ้นต้นพยางค์)", cls: "g-semi" }
+];
+
+/* 3. ข้อมูลสระพินอิน 24 เสียง แบ่ง 4 กลุ่มย่อยมาตรฐาน (汉语拼音方案) */
+const FINALS_RAW = [
+  // สระเดี่ยว 6 เสียง (单韵母)
+  { text: "a", speak: "阿", thai: "อา", name: "สระเดี่ยว a", cls: "v-simple", meaning: "สระเดี่ยว อ้าปากกว้าง (คล้าย อา)" },
+  { text: "o", speak: "喔", thai: "ออ/อัว", name: "สระเดี่ยว o", cls: "v-simple", meaning: "สระเดี่ยว ห่อปากกลม (คล้าย อัว)" },
+  { text: "e", speak: "鹅", thai: "เออ", name: "สระเดี่ยว e", cls: "v-simple", meaning: "สระเดี่ยว ฉีกยิ้มเล็กน้อย (คล้าย เออ)" },
+  { text: "i", speak: "衣", thai: "อี", name: "สระเดี่ยว i", cls: "v-simple", meaning: "สระเดี่ยว ริมฝีปากแบน (คล้าย อี)" },
+  { text: "u", speak: "乌", thai: "อู", name: "สระเดี่ยว u", cls: "v-simple", meaning: "สระเดี่ยว ห่อปากยื่นไปข้างหน้า (คล้าย อู)" },
+  { text: "ü", speak: "迂", thai: "อวี", name: "สระเดี่ยว ü", cls: "v-simple", meaning: "สระเดี่ยว ออกเสียง อี แต่ห่อปากกลมเหมือน อู" },
+  // สระประสม 9 เสียง (复韵母)
+  { text: "ai", speak: "哀", thai: "อาย", name: "สระประสม ai", cls: "v-compound", meaning: "สระประสม a + i (คล้าย อาย)" },
+  { text: "ei", speak: "诶", thai: "เอย", name: "สระประสม ei", cls: "v-compound", meaning: "สระประสม e + i (คล้าย เอย)" },
+  { text: "ui", speak: "威", thai: "อุย", name: "สระประสม ui", cls: "v-compound", meaning: "สระประสม u + ei (วรรณยุกต์วางบน i เช่น uī)" },
+  { text: "ao", speak: "熬", thai: "เอา", name: "สระประสม ao", cls: "v-compound", meaning: "สระประสม a + o (คล้าย เอา)" },
+  { text: "ou", speak: "欧", thai: "โอว", name: "สระประสม ou", cls: "v-compound", meaning: "สระประสม o + u (คล้าย โอว)" },
+  { text: "iu", speak: "优", thai: "อิว", name: "สระประสม iu", cls: "v-compound", meaning: "สระประสม i + ou (วรรณยุกต์วางบน u เช่น iū)" },
+  { text: "ie", speak: "耶", thai: "เอีย", name: "สระประสม ie", cls: "v-compound", meaning: "สระประสม i + e (คล้าย เอีย)" },
+  { text: "üe", speak: "约", thai: "เอวีย", name: "สระประสม üe", cls: "v-compound", meaning: "สระประสม ü + e (คล้าย เอวีย)" },
+  { text: "er", speak: "儿", thai: "เออร์", name: "สระม้วนลิ้น er", cls: "v-compound", meaning: "สระพิเศษ ออกเสียง เออ แล้วม้วนปลายลิ้นขึ้น" },
+  // สระนาสิกหน้า 5 เสียง (前鼻韵母)
+  { text: "an", speak: "安", thai: "อัน", name: "สระนาสิกหน้า an", cls: "v-front-nasal", meaning: "สระนาสิกหน้า a + n (คล้าย อัน)" },
+  { text: "en", speak: "恩", thai: "เอิน", name: "สระนาสิกหน้า en", cls: "v-front-nasal", meaning: "สระนาสิกหน้า e + n (คล้าย เอิน)" },
+  { text: "in", speak: "因", thai: "อิน", name: "สระนาสิกหน้า in", cls: "v-front-nasal", meaning: "สระนาสิกหน้า i + n (คล้าย อิน)" },
+  { text: "un", speak: "温", thai: "อุน", name: "สระนาสิกหน้า un", cls: "v-front-nasal", meaning: "สระนาสิกหน้า u + en (คล้าย อุน)" },
+  { text: "ün", speak: "晕", thai: "อวิน", name: "สระนาสิกหน้า ün", cls: "v-front-nasal", meaning: "สระนาสิกหน้า ü + n (คล้าย อวิน)" },
+  // สระนาสิกหลัง 4 เสียง (后鼻韵母)
+  { text: "ang", speak: "昂", thai: "อัง", name: "สระนาสิกหลัง ang", cls: "v-back-nasal", meaning: "สระนาสิกหลัง a + ng (คล้าย อัง)" },
+  { text: "eng", speak: "亨", thai: "เอิง", name: "สระนาสิกหลัง eng", cls: "v-back-nasal", meaning: "สระนาสิกหลัง e + ng (คล้าย เอิง)" },
+  { text: "ing", speak: "英", thai: "อิง", name: "สระนาสิกหลัง ing", cls: "v-back-nasal", meaning: "สระนาสิกหลัง i + ng (คล้าย อิง)" },
+  { text: "ong", speak: "轰", thai: "อง", name: "สระนาสิกหลัง ong", cls: "v-back-nasal", meaning: "สระนาสิกหลัง o + ng (คล้าย อง)" }
+];
+
+const FINALS = FINALS_RAW.map(item => ({
+  ...item,
+  isPinyin: true,
+  tones: [0, 1, 2, 3].map(idx => applyPinyinTone(item.text, idx))
+}));
+
+/* 4. ข้อมูลขีดพื้นฐาน 8 ขีด */
+const STROKES = [
+  { text: "丶", speak: "点", pinyin: "diǎn", name: "เตี่ยน (จุด)", strokes: 1, meaning: "ขีดจุด แต้มสั้นๆ จากบนลงล่างขวา", cls: "c-stroke" },
+  { text: "一", speak: "横", pinyin: "héng", name: "เหิง (ขีดขวาง)", strokes: 1, meaning: "ขีดขวาง ลากจากซ้ายไปขวา", cls: "c-stroke" },
+  { text: "丨", speak: "竖", pinyin: "shù", name: "ซู่ (ขีดตั้ง)", strokes: 1, meaning: "ขีดตั้ง ลากตรงจากบนลงล่าง", cls: "c-stroke" },
+  { text: "丿", speak: "撇", pinyin: "piě", name: "เผี่ย (ตวัดซ้าย)", strokes: 1, meaning: "ขีดตวัดซ้าย ลากเฉียงจากขวาบนลงซ้ายล่าง", cls: "c-stroke" },
+  { text: "㇏", speak: "捺", pinyin: "nà", name: "น่า (ลากขวา)", strokes: 1, meaning: "ขีดลากขวา เฉียงจากซ้ายบนลงขวาล่าง", cls: "c-stroke" },
+  { text: "㇀", speak: "提", pinyin: "tí", name: "ถี (ตวัดขึ้น)", strokes: 1, meaning: "ขีดตวัดขึ้น ลากจากซ้ายล่างเฉียงขึ้นขวาบน", cls: "c-stroke" },
+  { text: "亅", speak: "竖钩", pinyin: "shùgōu", name: "ซู่โกว (ตั้งตวัดขอ)", strokes: 1, meaning: "ลากตั้งลงมาแล้วตวัดขอขึ้นทางซ้าย", cls: "c-stroke" },
+  { text: "𠃍", speak: "横折", pinyin: "héngzhé", name: "เหิงเจ๋อ (ขวางหักลง)", strokes: 1, meaning: "ลากขวางไปขวาแล้วหักมุมลากตั้งลงล่าง", cls: "c-stroke" }
+];
+
+/* 5. ข้อมูลหมวดนำ / รากศัพท์ 12 ตัว */
+const RADICALS = [
+  { text: "亻", speak: "单人旁", pinyin: "dānrénpáng", name: "หมวดคน (ยืน)", strokes: 2, meaning: "เกี่ยวข้องกับบุคคล การกระทำ เช่น 你, 他", cls: "c-radical" },
+  { text: "口", speak: "口字旁", pinyin: "kǒuzìpáng", name: "หมวดปาก", strokes: 3, meaning: "เกี่ยวข้องกับปาก การพูด การกิน เช่น 吃, 喝", cls: "c-radical" },
+  { text: "女", speak: "女字旁", pinyin: "nǚzìpáng", name: "หมวดผู้หญิง", strokes: 3, meaning: "เกี่ยวข้องกับเพศหญิง ครอบครัว เช่น 好, 妈", cls: "c-radical" },
+  { text: "氵", speak: "三点水", pinyin: "sāndiǎnshuǐ", name: "หมวดน้ำ (สามหยดน้ำ)", strokes: 3, meaning: "เกี่ยวข้องกับน้ำ ของเหลว เช่น 河, 海, 洗", cls: "c-radical" },
+  { text: "木", speak: "木字旁", pinyin: "mùzìpáng", name: "หมวดต้นไม้", strokes: 4, meaning: "เกี่ยวข้องกับต้นไม้ ไม้ เช่น 林, 树, 桌", cls: "c-radical" },
+  { text: "艹", speak: "草字头", pinyin: "cǎozìtóu", name: "หมวดหญ้า/พืช", strokes: 3, meaning: "เกี่ยวข้องกับพืช ดอกไม้ ผัก เช่น 花, 草, 茶", cls: "c-radical" },
+  { text: "讠", speak: "言字旁", pinyin: "yánzìpáng", name: "หมวดคำพูด", strokes: 2, meaning: "เกี่ยวข้องกับภาษา การพูด เช่น 说, 话, 语", cls: "c-radical" },
+  { text: "心", speak: "心字底", pinyin: "xīnzìdǐ", name: "หมวดหัวใจ", strokes: 4, meaning: "ข้อยกเว้น: จุดซ้าย (丶) -> โค้งนอนขอ (卧钩) -> จุดกลาง -> จุดขวา", cls: "c-radical" },
+  { text: "扌", speak: "提手旁", pinyin: "tíshǒupáng", name: "หมวดมือ", strokes: 3, meaning: "เกี่ยวข้องกับการใช้มือ เช่น 打, 拿, 找", cls: "c-radical" },
+  { text: "日", speak: "日字旁", pinyin: "rìzìpáng", name: "หมวดพระอาทิตย์/วัน", strokes: 4, meaning: "เกี่ยวข้องกับเวลา แสงแดด เช่น 明, 时, 早", cls: "c-radical" },
+  { text: "月", speak: "月字旁", pinyin: "yuèzìpáng", name: "หมวดพระจันทร์/เนื้อ", strokes: 4, meaning: "เกี่ยวข้องกับดวงจันทร์ ร่างกาย เช่น 朋, 期", cls: "c-radical" },
+  { text: "门", speak: "门字框", pinyin: "ménzìkuàng", name: "หมวดประตู", strokes: 3, meaning: "ข้อยกเว้น: จุดซ้ายบน (丶) -> ตั้งซ้าย (丨) -> ขวางหักขอ", cls: "c-radical" }
+];
+
+/* 6. ข้อมูลอักษรจีนพื้นฐาน 20 ตัว */
+const HANZI = [
+  { text: "人", speak: "人", pinyin: "rén", name: "คน / มนุษย์", strokes: 2, meaning: "ตวัดซ้ายก่อนลากขวา (先撇后捺)", cls: "c-hanzi" },
+  { text: "大", speak: "大", pinyin: "dà", name: "ใหญ่", strokes: 3, meaning: "ขวาง -> ตวัดซ้าย -> ลากขวา", cls: "c-hanzi" },
+  { text: "小", speak: "小", pinyin: "xiǎo", name: "เล็ก", strokes: 3, meaning: "กลางก่อนซ้ายขวา (ตั้งตวัดขอ -> จุดซ้าย -> จุดขวา)", cls: "c-hanzi" },
+  { text: "山", speak: "山", pinyin: "shān", name: "ภูเขา", strokes: 3, meaning: "กลางก่อนซ้ายขวา (ตั้งกลาง -> ตั้งหักขวาง -> ตั้งขวา)", cls: "c-hanzi" },
+  { text: "水", speak: "水", pinyin: "shuǐ", name: "น้ำ", strokes: 4, meaning: "ตั้งตวัดขอตรงกลางก่อน แล้วตามด้วยปีกซ้ายและขวา", cls: "c-hanzi" },
+  { text: "火", speak: "火", pinyin: "huǒ", name: "ไฟ", strokes: 4, meaning: "ข้อยกเว้น: จุดซ้าย -> ตวัดขวา -> ตวัดซ้ายกลาง -> ลากขวา", cls: "c-hanzi" },
+  { text: "木", speak: "木", pinyin: "mù", name: "ต้นไม้ / ไม้", strokes: 4, meaning: "ขวาง -> ตั้ง -> ตวัดซ้าย -> ลากขวา", cls: "c-hanzi" },
+  { text: "土", speak: "土", pinyin: "tǔ", name: "ดิน", strokes: 3, meaning: "ขวางสั้น -> ตั้งกลาง -> ขวางยาวฐาน", cls: "c-hanzi" },
+  { text: "日", speak: "日", pinyin: "rì", name: "พระอาทิตย์ / วัน", strokes: 4, meaning: "เข้าในก่อนปิดกรอบ (ตั้ง -> ขวางหัก -> ขวางกลาง -> ปิดล่าง)", cls: "c-hanzi" },
+  { text: "月", speak: "月", pinyin: "yuè", name: "พระจันทร์ / เดือน", strokes: 4, meaning: "นอกเข้าใน (ตวัดซ้าย -> ขวางหักขอ -> ขวางบน -> ขวางล่าง)", cls: "c-hanzi" },
+  { text: "口", speak: "口", pinyin: "kǒu", name: "ปาก", strokes: 3, meaning: "ตั้งซ้าย -> ขวางหักลง -> ขวางปิดล่าง", cls: "c-hanzi" },
+  { text: "田", speak: "田", pinyin: "tián", name: "ทุ่งนา", strokes: 5, meaning: "กรอบนอก -> ขีดด้านใน -> ปิดกรอบล่าง", cls: "c-hanzi" },
+  { text: "力", speak: "力", pinyin: "lì", name: "พลัง / แรง", strokes: 2, meaning: "ขวางหักตวัดขอ (𠃌) ก่อน -> ตวัดซ้าย (丿) ทีหลัง", cls: "c-hanzi" },
+  { text: "中", speak: "中", pinyin: "zhōng", name: "กลาง / ประเทศจีน", strokes: 4, meaning: "เขียนกรอบ 口 ให้เสร็จก่อน แล้วลากเส้นตั้งผ่ากลางปิดท้าย", cls: "c-hanzi" },
+  { text: "国", speak: "国", pinyin: "guó", name: "ประเทศ", strokes: 8, meaning: "กรอบนอก -> คำว่า 玉 ด้านใน -> ปิดกรอบล่างสุด", cls: "c-hanzi" },
+  { text: "你", speak: "你", pinyin: "nǐ", name: "คุณ / เธอ", strokes: 7, meaning: "ซ้ายไปขวา: หมวดคน 亻 (2 ขีด) + 尔 (5 ขีด)", cls: "c-hanzi" },
+  { text: "好", speak: "好", pinyin: "hǎo", name: "ดี / สบายดี", strokes: 6, meaning: "ซ้ายไปขวา: หมวดผู้หญิง 女 (3 ขีด) + ลูก 子 (3 ขีด)", cls: "c-hanzi" },
+  { text: "我", speak: "我", pinyin: "wǒ", name: "ฉัน / ผม", strokes: 7, meaning: "ตวัดซ้ายบน -> ขวาง -> ตั้งขอ -> ตวัดขึ้น -> เฉียงขอ -> ตวัด -> จุด", cls: "c-hanzi" },
+  { text: "爱", speak: "爱", pinyin: "ài", name: "รัก", strokes: 10, meaning: "บนลงล่าง: ตวัดซ้าย -> 3 จุด -> หลังคา -> 友 ด้านล่าง", cls: "c-hanzi" },
+  { text: "汉", speak: "汉", pinyin: "hàn", name: "ชาวฮั่น / ภาษาจีน", strokes: 5, meaning: "ซ้ายไปขวา: สามหยดน้ำ 氵 (3 ขีด) + 又 (2 ขีด)", cls: "c-hanzi" }
+];
+
+/* 7. ลำดับขีดมาตรฐาน (STROKE_GUIDES) พิกัดสัมพัทธ์ [0..1] */
+const STROKE_GUIDES = {
+  '丶': [[[0.35,0.20],[0.68,0.78]]],
+  '一': [[[0.06,0.50],[0.94,0.50]]],
+  '丨': [[[0.50,0.06],[0.50,0.94]]],
+  '丿': [[[0.78,0.10],[0.56,0.54],[0.20,0.90]]],
+  '㇏': [[[0.18,0.15],[0.52,0.58],[0.88,0.88]]],
+  '㇀': [[[0.16,0.82],[0.84,0.22]]],
+  '亅': [[[0.56,0.08],[0.56,0.90],[0.36,0.76]]],
+  '𠃍': [[[0.15,0.18],[0.82,0.18],[0.82,0.86]]],
+  '二': [[[0.22,0.24],[0.78,0.24]],[[0.08,0.82],[0.92,0.82]]],
+  '三': [[[0.18,0.16],[0.82,0.16]],[[0.24,0.50],[0.76,0.50]],[[0.08,0.86],[0.92,0.86]]],
+  '四': [[[0.14,0.18],[0.18,0.86]],[[0.18,0.18],[0.86,0.18],[0.82,0.86]],[[0.40,0.20],[0.36,0.48],[0.24,0.66]],[[0.58,0.20],[0.58,0.54],[0.74,0.54]],[[0.20,0.82],[0.80,0.82]]],
+  '五': [[[0.22,0.14],[0.82,0.14]],[[0.50,0.16],[0.40,0.84]],[[0.24,0.48],[0.74,0.48],[0.70,0.84]],[[0.10,0.86],[0.92,0.86]]],
+  '六': [[[0.46,0.08],[0.54,0.22]],[[0.10,0.34],[0.90,0.34]],[[0.38,0.48],[0.14,0.88]],[[0.62,0.48],[0.88,0.88]]],
+  '七': [[[0.12,0.46],[0.88,0.34]],[[0.44,0.10],[0.44,0.82],[0.52,0.90],[0.86,0.90],[0.90,0.72]]],
+  '八': [[[0.38,0.24],[0.24,0.62],[0.08,0.90]],[[0.56,0.14],[0.74,0.58],[0.94,0.90]]],
+  '九': [[[0.46,0.08],[0.40,0.54],[0.10,0.92]],[[0.16,0.34],[0.68,0.28],[0.64,0.82],[0.72,0.90],[0.92,0.90],[0.94,0.72]]],
+  '十': [[[0.08,0.44],[0.92,0.44]],[[0.50,0.08],[0.50,0.94]]],
+  '百': [[[0.10,0.12],[0.90,0.12]],[[0.50,0.14],[0.42,0.34]],[[0.24,0.34],[0.24,0.92]],[[0.26,0.34],[0.78,0.34],[0.78,0.92]],[[0.26,0.60],[0.76,0.60]],[[0.26,0.88],[0.76,0.88]]],
+  '千': [[[0.72,0.10],[0.24,0.22]],[[0.08,0.46],[0.92,0.46]],[[0.50,0.18],[0.50,0.94]]],
+  '万': [[[0.10,0.14],[0.90,0.14]],[[0.46,0.38],[0.82,0.38],[0.74,0.88],[0.58,0.80]],[[0.48,0.16],[0.38,0.58],[0.10,0.90]]],
+  '力': [[[0.18,0.32],[0.82,0.32],[0.74,0.88],[0.56,0.78]],[[0.50,0.08],[0.40,0.56],[0.10,0.92]]],
+  '人': [[[0.52,0.10],[0.36,0.56],[0.10,0.92]],[[0.44,0.44],[0.68,0.72],[0.92,0.92]]],
+  '大': [[[0.10,0.38],[0.90,0.38]],[[0.50,0.08],[0.42,0.58],[0.10,0.92]],[[0.50,0.42],[0.72,0.72],[0.92,0.92]]],
+  '小': [[[0.50,0.08],[0.50,0.92],[0.36,0.80]],[[0.28,0.36],[0.12,0.72]],[[0.72,0.36],[0.88,0.72]]],
+  '山': [[[0.50,0.08],[0.50,0.86]],[[0.16,0.36],[0.16,0.86],[0.84,0.86]],[[0.84,0.32],[0.84,0.92]]],
+  '水': [[[0.50,0.08],[0.50,0.92],[0.36,0.80]],[[0.12,0.42],[0.36,0.42],[0.10,0.82]],[[0.84,0.26],[0.60,0.46]],[[0.54,0.44],[0.74,0.68],[0.92,0.82]]],
+  '火': [[[0.20,0.34],[0.28,0.56]],[[0.82,0.28],[0.64,0.52]],[[0.50,0.08],[0.46,0.56],[0.12,0.92]],[[0.48,0.48],[0.70,0.74],[0.92,0.92]]],
+  '木': [[[0.12,0.34],[0.88,0.34]],[[0.50,0.06],[0.50,0.94]],[[0.48,0.36],[0.10,0.84]],[[0.52,0.36],[0.90,0.84]]],
+  '土': [[[0.20,0.42],[0.80,0.42]],[[0.50,0.10],[0.50,0.86]],[[0.08,0.86],[0.92,0.86]]],
+  '日': [[[0.20,0.12],[0.20,0.90]],[[0.22,0.12],[0.80,0.12],[0.80,0.90]],[[0.22,0.48],[0.78,0.48]],[[0.22,0.86],[0.78,0.86]]],
+  '月': [[[0.28,0.10],[0.26,0.58],[0.12,0.92]],[[0.30,0.10],[0.78,0.10],[0.78,0.92],[0.64,0.82]],[[0.30,0.38],[0.76,0.38]],[[0.28,0.62],[0.76,0.62]]],
+  '口': [[[0.16,0.16],[0.18,0.86]],[[0.18,0.16],[0.84,0.16],[0.82,0.84]],[[0.20,0.82],[0.82,0.82]]],
+  '田': [[[0.14,0.14],[0.16,0.88]],[[0.16,0.14],[0.86,0.14],[0.84,0.88]],[[0.50,0.16],[0.50,0.84]],[[0.18,0.50],[0.82,0.50]],[[0.18,0.84],[0.84,0.84]]],
+  '中': [[[0.14,0.28],[0.16,0.66]],[[0.16,0.28],[0.86,0.28],[0.84,0.64]],[[0.18,0.62],[0.84,0.62]],[[0.50,0.06],[0.50,0.95]]],
+  '国': [[[0.14,0.12],[0.14,0.92]],[[0.16,0.12],[0.86,0.12],[0.86,0.92]],[[0.28,0.30],[0.72,0.30]],[[0.30,0.50],[0.70,0.50]],[[0.50,0.32],[0.50,0.72]],[[0.24,0.72],[0.76,0.72]],[[0.62,0.56],[0.70,0.66]],[[0.16,0.88],[0.84,0.88]]],
+  '亻': [[[0.68,0.10],[0.24,0.56]],[[0.50,0.34],[0.50,0.92]]],
+  '氵': [[[0.34,0.12],[0.62,0.28]],[[0.22,0.42],[0.52,0.56]],[[0.26,0.90],[0.64,0.62]]],
+  '讠': [[[0.44,0.12],[0.68,0.28]],[[0.18,0.46],[0.54,0.46],[0.54,0.88],[0.82,0.68]]],
+  '心': [[[0.16,0.48],[0.10,0.74]],[[0.32,0.36],[0.34,0.84],[0.76,0.84],[0.80,0.64]],[[0.50,0.16],[0.58,0.36]],[[0.82,0.34],[0.94,0.58]]],
+  '门': [[[0.26,0.12],[0.50,0.28]],[[0.22,0.34],[0.22,0.90]],[[0.46,0.18],[0.82,0.18],[0.82,0.92],[0.66,0.82]]],
+  '好': [[[0.24,0.12],[0.14,0.58],[0.42,0.78]],[[0.38,0.34],[0.28,0.68],[0.08,0.88]],[[0.06,0.48],[0.44,0.40]],[[0.54,0.18],[0.84,0.18],[0.68,0.38]],[[0.68,0.38],[0.68,0.92],[0.54,0.80]],[[0.46,0.52],[0.94,0.52]]],
+  '汉': [[[0.20,0.14],[0.34,0.28]],[[0.12,0.42],[0.28,0.54]],[[0.14,0.88],[0.34,0.62]],[[0.44,0.24],[0.82,0.24],[0.62,0.64],[0.36,0.88]],[[0.46,0.38],[0.72,0.72],[0.94,0.90]]]
+};
+const STUDENT_MODE = false;
+
+const STORAGE_KEY = "chinese_writing_stroke_guides_v3";
+try {
+  const savedGuides = localStorage.getItem(STORAGE_KEY);
+  if (savedGuides && !STUDENT_MODE) {
+    Object.assign(STROKE_GUIDES, JSON.parse(savedGuides));
+  }
+} catch (_) {}
+
+/* สถานะแอปพลิเคชัน */
+let curItem = NUMBERS[0];
+let cur = { text: NUMBERS[0].text };
+let ghostOn = true;
+let gridOn = true;
+let curFont = "Kaiti";
+let brushSize = 11;
+let stabRadius = 24;
+let draw = false;
+let last = null;
+let smoothPt = null;
+let strokePts = [];
+let recMode = false;
+let recStrokes = [];
+let curRecStroke = [];
+let dtok = 0;
+let PT = 0;
+let PL = null;
+const dm = $("dm"), dx = dm.getContext("2d"), pen = $("pen");
+
+/* ฟังก์ชันออกเสียงภาษาจีนกลาง (Web Speech API) */
+function speakChinese(textToSpeak) {
+  if (!("speechSynthesis" in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(textToSpeak);
+    utter.lang = "zh-CN";
+    utter.rate = 0.85;
+    window.speechSynthesis.speak(utter);
+  } catch (_) {}
+}
+$("speakBtn").onclick = () => speakChinese(curItem.speak || curItem.text);
+
+function getFontStack(f) {
+  if (f === "Kaiti") return '"Kaiti", "STKaiti", "KaiTi", "Noto Serif SC", serif';
+  if (f === "Noto Serif SC") return '"Noto Serif SC", "Songti SC", serif';
+  return '"Noto Sans SC", "PingFang SC", sans-serif';
+}
+
+$("fontSel").onchange = e => {
+  curFont = e.target.value;
+  document.documentElement.style.setProperty("--cn-font", getFontStack(curFont));
+  updateGhostFontSize();
+  PL = null;
+  stopDemo();
+  clearCv();
+  recStrokes = [];
+  plan().then(r => { if (r) { PL = r; marks(); } });
+};
+
+$("brushSel").onchange = e => {
+  brushSize = parseInt(e.target.value, 10) || 11;
+};
+
+$("stabSel").onchange = e => {
+  stabRadius = parseInt(e.target.value, 10) || 0;
+};
+
+$("gridBtn").onclick = () => {
+  gridOn = !gridOn;
+  $("stage").classList.toggle("no-grid", !gridOn);
+  $("gridBtn").textContent = gridOn ? "ซ่อนตาราง" : "แสดงตาราง";
+};
+
+let isDark = false;
+$("themeBtn").onclick = () => {
+  isDark = !isDark;
+  document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+  $("themeBtn").textContent = isDark ? "โหมดสว่าง" : "โหมดมืด";
+  PL = null;
+  plan().then(r => { if (r) { PL = r; marks(); } });
+};
+
+function refreshBadges() {
+  document.querySelectorAll(".grid button").forEach(btn => {
+    const ch = btn.dataset.ch;
+    if (ch) btn.classList.toggle("has-guide", !!STROKE_GUIDES[ch]);
+  });
+}
+
+function updateGhostFontSize() {
+  const st = $("stage");
+  const W = st.clientWidth || 330;
+  const len = cur.text.length;
+  const base = curItem.isPinyin ? (len >= 3 ? 132 : len === 2 ? 168 : 196) : 232;
+  $("ghost").style.fontSize = Math.round(base * (W / 330)) + "px";
+}
+
+function renderToneStrip(item) {
+  const strip = $("toneStrip");
+  if (!item.tones) {
+    strip.hidden = true;
+    strip.innerHTML = "";
+    return;
+  }
+  strip.hidden = false;
+  const labels = ["เสียง 1", "เสียง 2", "เสียง 3", "เสียง 4"];
+  strip.innerHTML = item.tones.map((tStr, idx) =>
+    `<button type="button" class="tone-chip" data-tone="${tStr}" data-idx="${idx}">${tStr} (${labels[idx]})</button>`
+  ).join("");
+}
+
+function setPad(item, overrideDisplay = null) {
+  curItem = item;
+  const displayChar = overrideDisplay || item.text;
+  cur = { text: displayChar };
+  $("stage").classList.toggle("pinyin-mode", !!item.isPinyin);
+  $("ghost").textContent = displayChar;
+  updateGhostFontSize();
+
+  if (item.isPinyin) {
+    $("ttl").innerHTML = `<span class="cn-head">${displayChar}</span> <span class="pinyin-tag">เทียบเสียง: ${item.thai}</span>`;
+    $("desc").textContent = `${item.name} · ${item.meaning}`;
+  } else {
+    $("ttl").innerHTML = `<span class="cn-head">${displayChar}</span> <span class="pinyin-tag">${item.pinyin} (${item.thai})</span> <span>${item.name}</span>`;
+    $("desc").textContent = `จำนวน ${item.strokes} ขีด · ${item.meaning}`;
+  }
+
+  if (!overrideDisplay) renderToneStrip(item);
+
+  PL = null;
+  stopDemo();
+  clearCv();
+  recStrokes = [];
+  plan().then(r => {
+    if (r) {
+      PL = r;
+      marks();
+      if (recMode) drawRecOverlay();
+    }
+  });
+}
+
+$("toneStrip").onclick = e => {
+  const b = e.target.closest("button.tone-chip");
+  if (!b) return;
+  $("toneStrip").querySelectorAll("button").forEach(x => x.classList.toggle("active-tone", x === b));
+  setPad(curItem, b.dataset.tone);
+  speakChinese(curItem.speak);
+};
+
+function mark(grid, btn) {
+  document.querySelectorAll(".grid button").forEach(b => b.classList.toggle("sel", b === btn));
+}
+
+/* 8. สร้างปุ่มในแต่ละแท็บ + ระบบนำทาง */
+let activeTab = "n";
+
+function renderGrid(gridEl, list) {
+  gridEl.innerHTML = list.map((item, i) => {
+    const subTop = item.isPinyin ? `เสียง ${item.thai}` : item.pinyin;
+    return `<button class="${item.cls}" data-i="${i}" data-ch="${item.text}"><b>${item.text}</b><span class="py">${subTop}</span><small>${item.name}</small></button>`;
+  }).join("");
+  refreshBadges();
+}
+
+renderGrid($("gn"), NUMBERS);
+renderGrid($("gi"), INITIALS);
+renderGrid($("gf"), FINALS);
+renderGrid($("gs"), STROKES);
+renderGrid($("gr"), RADICALS);
+renderGrid($("gh_grid"), HANZI);
+
+function getActiveButtons() {
+  if (activeTab === "n") return [...$("gn").querySelectorAll("button")];
+  if (activeTab === "i") return [...$("gi").querySelectorAll("button")];
+  if (activeTab === "f") return [...$("gf").querySelectorAll("button")];
+  if (activeTab === "sr") return [...$("psr").querySelectorAll(".grid button")];
+  return [...$("gh_grid").querySelectorAll("button")];
+}
+
+function updateNavBar() {
+  const btns = getActiveButtons();
+  const idx = btns.findIndex(b => b.classList.contains("sel"));
+  $("navPos").textContent = idx >= 0 ? `${idx + 1} / ${btns.length}` : `- / ${btns.length}`;
+  $("prevBtn").disabled = idx <= 0;
+  $("nextBtn").disabled = idx < 0 || idx >= btns.length - 1;
+}
+
+$("prevBtn").onclick = () => {
+  const btns = getActiveButtons();
+  const idx = btns.findIndex(b => b.classList.contains("sel"));
+  if (idx > 0) btns[idx - 1].click();
+};
+
+$("nextBtn").onclick = () => {
+  const btns = getActiveButtons();
+  const idx = btns.findIndex(b => b.classList.contains("sel"));
+  if (idx >= 0 && idx < btns.length - 1) btns[idx + 1].click();
+};
+
+document.addEventListener("keydown", e => {
+  if (["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement?.tagName)) return;
+  if (e.key === "ArrowLeft") $("prevBtn").click();
+  if (e.key === "ArrowRight") $("nextBtn").click();
+});
+
+$("gn").onclick = e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  setPad(NUMBERS[+b.dataset.i]);
+  mark($("gn"), b);
+  updateNavBar();
+};
+
+$("gi").onclick = e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  setPad(INITIALS[+b.dataset.i]);
+  mark($("gi"), b);
+  updateNavBar();
+};
+
+$("gf").onclick = e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  setPad(FINALS[+b.dataset.i]);
+  mark($("gf"), b);
+  updateNavBar();
+};
+
+$("gs").onclick = e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  setPad(STROKES[+b.dataset.i]);
+  mark($("gs"), b);
+  updateNavBar();
+};
+
+$("gr").onclick = e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  setPad(RADICALS[+b.dataset.i]);
+  mark($("gr"), b);
+  updateNavBar();
+};
+
+$("gh_grid").onclick = e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  setPad(HANZI[+b.dataset.i]);
+  mark($("gh_grid"), b);
+  updateNavBar();
+};
+
+$("tabs").onclick = e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  activeTab = b.dataset.t;
+  $("tabs").querySelectorAll("button").forEach(x => x.setAttribute("aria-selected", x === b));
+  $("pn").hidden = activeTab !== "n";
+  $("pi").hidden = activeTab !== "i";
+  $("pf").hidden = activeTab !== "f";
+  $("psr").hidden = activeTab !== "sr";
+  $("ph").hidden = activeTab !== "h";
+  const btns = getActiveButtons();
+  if (btns.length) btns[0].click();
+};
+
+/* 9. กระดานวาดเขียน & ระบบดัดเส้นตรง/โค้งอัตโนมัติ */
+const cv = $("cv"), ctx = cv.getContext("2d");
+
+function fit() {
+  const r = cv.getBoundingClientRect();
+  const d = window.devicePixelRatio || 1;
+  cv.width = r.width * d;
+  cv.height = r.height * d;
+  ctx.setTransform(d, 0, 0, d, 0, 0);
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.lineWidth = brushSize;
+  ctx.strokeStyle = getComputedStyle(document.body).color;
+}
+
+function clearCv() {
+  ctx.clearRect(0, 0, cv.width, cv.height);
+}
+
+function pt(e) {
+  const r = cv.getBoundingClientRect();
+  return [e.clientX - r.left, e.clientY - r.top];
+}
+
+function simplifyPoints(pts, minDist = 10) {
+  if (pts.length <= 2) return pts;
+  const out = [pts[0]];
+  for (let i = 1; i < pts.length - 1; i++) {
+    const prev = out[out.length - 1];
+    if (Math.hypot(pts[i][0] - prev[0], pts[i][1] - prev[1]) >= minDist) {
+      out.push(pts[i]);
+    }
+  }
+  out.push(pts[pts.length - 1]);
+  return out;
+}
+
+function beautifyStroke(pts) {
+  if (!pts || pts.length < 3) return pts;
+  let sm = pts.map(p => [...p]);
+  for (let pass = 0; pass < 2; pass++) {
+    const next = [sm[0]];
+    for (let i = 1; i < sm.length - 1; i++) {
+      next.push([
+        sm[i - 1][0] * 0.25 + sm[i][0] * 0.5 + sm[i + 1][0] * 0.25,
+        sm[i - 1][1] * 0.25 + sm[i][1] * 0.5 + sm[i + 1][1] * 0.25
+      ]);
+    }
+    next.push(sm[sm.length - 1]);
+    sm = next;
+  }
+
+  const step = 4;
+  for (let i = 0; i < sm.length - step; i += 2) {
+    const j = Math.min(sm.length - 1, i + step);
+    const dx = sm[j][0] - sm[i][0];
+    const dy = sm[j][1] - sm[i][1];
+    const len = Math.hypot(dx, dy);
+    if (len < 18) continue;
+
+    let maxDev = 0;
+    for (let k = i + 1; k < j; k++) {
+      const t = ((sm[k][0] - sm[i][0]) * dx + (sm[k][1] - sm[i][1]) * dy) / (len * len);
+      const px = sm[i][0] + t * dx;
+      const py = sm[i][1] + t * dy;
+      maxDev = Math.max(maxDev, Math.hypot(sm[k][0] - px, sm[k][1] - py));
+    }
+
+    if (maxDev < 4.5) {
+      const angle = Math.abs(Math.atan2(dy, dx) * 180 / Math.PI);
+      const isVertical = Math.abs(angle - 90) < 12;
+      const isHorizontal = angle < 12 || angle > 168;
+
+      if (isVertical) {
+        const avgX = (sm[i][0] + sm[j][0]) / 2;
+        for (let k = i; k <= j; k++) sm[k][0] = avgX;
+      } else if (isHorizontal) {
+        const avgY = (sm[i][1] + sm[j][1]) / 2;
+        for (let k = i; k <= j; k++) sm[k][1] = avgY;
+      } else {
+        for (let k = i + 1; k < j; k++) {
+          const ratio = (k - i) / (j - i);
+          sm[k][0] = sm[i][0] + dx * ratio;
+          sm[k][1] = sm[i][1] + dy * ratio;
+        }
+      }
+    }
+  }
+  return sm;
+}
+
+function drawSmoothStroke(targetCtx, pts) {
+  if (!pts.length) return;
+  targetCtx.beginPath();
+  targetCtx.moveTo(pts[0][0], pts[0][1]);
+  if (pts.length === 1) {
+    targetCtx.lineTo(pts[0][0] + 0.1, pts[0][1] + 0.1);
+  } else if (pts.length === 2) {
+    targetCtx.lineTo(pts[1][0], pts[1][1]);
+  } else {
+    for (let i = 1; i < pts.length - 1; i++) {
+      const midX = (pts[i][0] + pts[i + 1][0]) / 2;
+      const midY = (pts[i][1] + pts[i + 1][1]) / 2;
+      targetCtx.quadraticCurveTo(pts[i][0], pts[i][1], midX, midY);
+    }
+    const lastPt = pts[pts.length - 1];
+    targetCtx.lineTo(lastPt[0], lastPt[1]);
+  }
+  targetCtx.stroke();
+}
+
+function drawRecOverlay() {
+  clearCv();
+  ctx.save();
+  ctx.lineWidth = 4.5;
+  ctx.strokeStyle = "#10b981";
+  recStrokes.forEach((st, idx) => {
+    if (!st.length) return;
+    drawSmoothStroke(ctx, st);
+    ctx.fillStyle = "#059669";
+    ctx.beginPath();
+    ctx.arc(st[0][0], st[0][1], 9, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 11px sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(idx + 1, st[0][0], st[0][1]);
+  });
+  ctx.restore();
+}
+
+function saveRecordedStrokes() {
+  if (!PL) return;
+  if (!recStrokes.length) {
+    delete STROKE_GUIDES[cur.text];
+    refreshBadges();
+    updateRecCodeOutput();
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(STROKE_GUIDES)); } catch (_) {}
+    plan().then(r => { if (r) { PL = r; marks(); } });
+    return;
+  }
+  const { x0, y0, bw, bh } = PL.box;
+  if (bw <= 0 || bh <= 0) return;
+  const normalized = recStrokes.map(st => {
+    const simp = simplifyPoints(st, 10);
+    return simp.map(([x, y]) => [
+      Number(((x - x0) / bw).toFixed(3)),
+      Number(((y - y0) / bh).toFixed(3))
+    ]);
+  });
+  STROKE_GUIDES[cur.text] = normalized;
+  refreshBadges();
+  updateRecCodeOutput();
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(STROKE_GUIDES)); } catch (_) {}
+  plan().then(r => { if (r) { PL = r; marks(); } });
+}
+
+function updateRecCodeOutput() {
+  const lines = Object.entries(STROKE_GUIDES).map(([k, strokes]) => {
+    const sStr = strokes.map(st => "[" + st.map(p => `[${p[0]},${p[1]}]`).join(",") + "]").join(",");
+    return `  '${k}': [${sStr}]`;
+  });
+  $("recOut").value = `const STROKE_GUIDES = {\n${lines.join(",\n")}\n};`;
+}
+
+cv.addEventListener("pointerdown", e => {
+  stopDemo();
+  const p = pt(e);
+  draw = true;
+  last = p;
+  smoothPt = [...p];
+  strokePts = [p];
+  cv.setPointerCapture(e.pointerId);
+  if (recMode) {
+    curRecStroke = [p];
+    ctx.strokeStyle = "#10b981";
+    ctx.lineWidth = 4.5;
+  } else {
+    ctx.strokeStyle = getComputedStyle(document.body).color;
+    ctx.lineWidth = brushSize;
+  }
+  ctx.beginPath();
+  ctx.moveTo(...p);
+  ctx.lineTo(p[0] + 0.1, p[1] + 0.1);
+  ctx.stroke();
+});
+
+cv.addEventListener("pointermove", e => {
+  if (!draw) return;
+  const raw = pt(e);
+  let p = raw;
+  if (recMode && stabRadius > 0) {
+    const dxS = raw[0] - smoothPt[0];
+    const dyS = raw[1] - smoothPt[1];
+    const dist = Math.hypot(dxS, dyS);
+    if (dist <= stabRadius) {
+      smoothPt = [smoothPt[0] + dxS * 0.08, smoothPt[1] + dyS * 0.08];
+    } else {
+      const pull = dist - stabRadius;
+      smoothPt = [
+        smoothPt[0] + (dxS / dist) * pull * 0.65,
+        smoothPt[1] + (dyS / dist) * pull * 0.65
+      ];
+    }
+    p = smoothPt;
+  }
+
+  if (Math.hypot(p[0] - last[0], p[1] - last[1]) < 1.2) return;
+  strokePts.push(p);
+  if (recMode) curRecStroke.push(p);
+
+  const len = strokePts.length;
+  if (len >= 3) {
+    const p1 = strokePts[len - 2];
+    const p2 = strokePts[len - 1];
+    const mid = [(p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2];
+    ctx.beginPath();
+    ctx.moveTo(...last);
+    ctx.quadraticCurveTo(p1[0], p1[1], mid[0], mid[1]);
+    ctx.stroke();
+    last = mid;
+  } else {
+    ctx.beginPath();
+    ctx.moveTo(...last);
+    ctx.lineTo(...p);
+    ctx.stroke();
+    last = p;
+  }
+});
+
+["pointerup", "pointercancel"].forEach(t => cv.addEventListener(t, () => {
+  if (!draw) return;
+  draw = false;
+  if (recMode && curRecStroke.length > 1) {
+    const cleanPts = simplifyPoints(beautifyStroke(curRecStroke), 12);
+    recStrokes.push(cleanPts);
+    curRecStroke = [];
+    drawRecOverlay();
+    saveRecordedStrokes();
+  }
+}));
+
+$("clr").onclick = () => {
+  stopDemo();
+  clearCv();
+  if (recMode) {
+    recStrokes = [];
+    curRecStroke = [];
+  }
+};
+
+$("gh").onclick = () => {
+  ghostOn = !ghostOn;
+  $("ghost").classList.toggle("off", !ghostOn);
+  $("gh").textContent = ghostOn ? "ซ่อนตัวจาง" : "แสดงตัวจาง";
+};
+
+$("recToggle").onclick = () => {
+  recMode = !recMode;
+  $("recToggle").classList.toggle("rec-active", recMode);
+  $("recLabel").textContent = recMode ? "กำลังบันทึก (คลิกเพื่อปิด)" : "บันทึกเส้นทางเอง";
+  $("recBox").hidden = !recMode;
+  recStrokes = [];
+  curRecStroke = [];
+  clearCv();
+  if (recMode) updateRecCodeOutput();
+};
+
+$("recUndo").onclick = () => {
+  if (!recStrokes.length) return;
+  recStrokes.pop();
+  drawRecOverlay();
+  saveRecordedStrokes();
+};
+
+$("recClear").onclick = () => {
+  recStrokes = [];
+  clearCv();
+  saveRecordedStrokes();
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(STROKE_GUIDES)); } catch (_) {}
+};
+
+$("recTest").onclick = () => demo();
+
+$("recCopy").onclick = () => {
+  $("recOut").select();
+  try {
+    document.execCommand("copy");
+    const orig = $("recCopy").textContent;
+    $("recCopy").textContent = "คัดลอกโค้ดแล้ว!";
+    setTimeout(() => ($("recCopy").textContent = orig), 1600);
+  } catch (_) {}
+};
+
+$("recExport").onclick = () => {
+  try {
+    const lines = Object.entries(STROKE_GUIDES).map(([k, strokes]) => {
+      const sStr = strokes.map(st => "[" + st.map(p => `[${p[0]},${p[1]}]`).join(",") + "]").join(",");
+      return `  '${k}': [${sStr}]`;
+    });
+    const newGuidesBlock = `const STROKE_GUIDES = {\n${lines.join(",\n")}\n};\nconst STUDENT_MODE = true;`;
+
+    const docClone = document.documentElement.cloneNode(true);
+    const cloneRecToggle = docClone.querySelector("#recToggle");
+    const cloneRecBox = docClone.querySelector("#recBox");
+    if (cloneRecToggle) cloneRecToggle.remove();
+    if (cloneRecBox) cloneRecBox.remove();
+
+    let fullHtml = "<!DOCTYPE html>\n" + docClone.outerHTML;
+    fullHtml = fullHtml.replace(
+      /const STROKE_GUIDES = \{[\s\S]*?\};\s*const STUDENT_MODE = (?:false|true);/,
+      newGuidesBlock
+    );
+
+    const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "chinese_writing_for_student.html";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+
+    const orig = $("recExport").textContent;
+    $("recExport").textContent = "ดาวน์โหลดไฟล์ผู้เรียนแล้ว!";
+    setTimeout(() => ($("recExport").textContent = orig), 2200);
+  } catch (_) {}
+};
+
+if (STUDENT_MODE) {
+  if ($("recToggle")) $("recToggle").remove();
+  if ($("recBox")) $("recBox").remove();
+}
+
+/* 10. ระบบแอนิเมชันสาธิตลำดับขีด */
+function sampleStrokes(strokesPx, stepPx = 2.5) {
+  const out = [];
+  strokesPx.forEach(pts => {
+    if (!pts.length) return;
+    out.push({ x: pts[0][0], y: pts[0][1], move: true });
+    for (let i = 1; i < pts.length; i++) {
+      const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
+      const dist = Math.hypot(x1 - x0, y1 - y0);
+      const steps = Math.max(1, Math.ceil(dist / stepPx));
+      for (let s = 1; s <= steps; s++) {
+        const ratio = s / steps;
+        out.push({ x: x0 + (x1 - x0) * ratio, y: y0 + (y1 - y0) * ratio, move: false });
+      }
+    }
+  });
+  return out;
+}
+
+function marks() {
+  const st = $("stage");
+  const W = st.clientWidth || 330;
+  const H = st.clientHeight || 330;
+  const d = window.devicePixelRatio || 1;
+  dm.width = W * d;
+  dm.height = H * d;
+  dx.setTransform(d, 0, 0, d, 0, 0);
+  dx.clearRect(0, 0, W, H);
+}
+
+function dotM() {
+  if (!PL || !PL.path.length) return;
+  const a = PL.path[0];
+  dx.fillStyle = "#10b981";
+  dx.beginPath();
+  dx.arc(a.x, a.y, 7, 0, Math.PI * 2);
+  dx.fill();
+}
+
+function arrM() {
+  if (!PL || PL.path.length < 2) return;
+  const p = PL.path;
+  const e = p[p.length - 1];
+  const q = p[Math.max(0, p.length - 8)];
+  const t = Math.atan2(e.y - q.y, e.x - q.x);
+  dx.save();
+  dx.translate(e.x, e.y);
+  dx.rotate(t);
+  dx.fillStyle = "#ef4444";
+  dx.beginPath();
+  dx.moveTo(11, 0);
+  dx.lineTo(-6, -8);
+  dx.lineTo(-6, 8);
+  dx.closePath();
+  dx.fill();
+  dx.restore();
+}
+
+function stopDemo() {
+  dtok++;
+  pen.hidden = true;
+  marks();
+}
+
+function thin(b, W, H) {
+  let ch = true;
+  while (ch) {
+    ch = false;
+    for (let s = 0; s < 2; s++) {
+      const del = [];
+      for (let y = 1; y < H - 1; y++) {
+        for (let x = 1; x < W - 1; x++) {
+          const i = y * W + x;
+          if (!b[i]) continue;
+          const p2 = b[i - W], p3 = b[i - W + 1], p4 = b[i + 1], p5 = b[i + W + 1],
+                p6 = b[i + W], p7 = b[i + W - 1], p8 = b[i - 1], p9 = b[i - W - 1];
+          const B = p2 + p3 + p4 + p5 + p6 + p7 + p8 + p9;
+          if (B < 2 || B > 6) continue;
+          const A = (!p2 && p3 ? 1 : 0) + (!p3 && p4 ? 1 : 0) + (!p4 && p5 ? 1 : 0) + (!p5 && p6 ? 1 : 0) +
+                    (!p6 && p7 ? 1 : 0) + (!p7 && p8 ? 1 : 0) + (!p8 && p9 ? 1 : 0) + (!p9 && p2 ? 1 : 0);
+          if (A !== 1) continue;
+          if (s === 0) {
+            if (p2 * p4 * p6 || p4 * p6 * p8) continue;
+          } else {
+            if (p2 * p4 * p8 || p2 * p6 * p8) continue;
+          }
+          del.push(i);
+        }
+      }
+      if (del.length) {
+        ch = true;
+        for (const i of del) b[i] = 0;
+      }
+    }
+  }
+}
+
+async function plan() {
+  const my = ++PT;
+  const st = $("stage");
+  const W = st.clientWidth || 330;
+  const H = st.clientHeight || 330;
+  const txt = cur.text;
+  const fs = parseFloat($("ghost").style.fontSize) || 232;
+  if (W <= 0 || H <= 0) return null;
+
+  const fontStack = curItem.isPinyin ? '"Sarabun", system-ui, sans-serif' : getFontStack(curFont);
+  const weight = curItem.isPinyin ? 600 : 400;
+  try { await document.fonts.load(`${weight} ${fs}px ${fontStack}`, txt); } catch (_) {}
+  if (my !== PT) return null;
+
+  const g = document.createElement("canvas");
+  g.width = W;
+  g.height = H;
+  const gx = g.getContext("2d");
+  gx.font = `${weight} ${fs}px ${fontStack}`;
+  gx.textAlign = "center";
+  gx.textBaseline = "middle";
+  gx.fillStyle = getComputedStyle(document.body).color;
+  gx.fillText(txt, W / 2, curItem.isPinyin ? H * 0.48 : H / 2);
+
+  const im = gx.getImageData(0, 0, W, H).data;
+  const b = new Uint8Array(W * H);
+  for (let i = 0; i < W * H; i++) b[i] = im[i * 4 + 3] > 110 ? 1 : 0;
+
+  let x0 = W, x1 = 0, y0 = H, y1 = 0;
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      if (b[y * W + x]) {
+        if (x < x0) x0 = x;
+        if (x > x1) x1 = x;
+        if (y < y0) y0 = y;
+        if (y > y1) y1 = y;
+      }
+    }
+  }
+  const box = { x0, y0, bw: Math.max(1, x1 - x0), bh: Math.max(1, y1 - y0) };
+
+  if (STROKE_GUIDES[txt] && x1 > x0 && y1 > y0) {
+    const rawStrokes = STROKE_GUIDES[txt].map(st =>
+      st.map(([nx, ny]) => [x0 + nx * box.bw, y0 + ny * box.bh])
+    );
+    const path = sampleStrokes(rawStrokes, 2.5);
+    return { text: txt, path, g, W, H, fs, box };
+  }
+
+  /* ระบบสร้างเส้นทางอัตโนมัติ (บนลงล่าง ซ้ายไปขวา) สำหรับตัวที่ยังไม่มีพิกัดมาตรฐาน */
+  thin(b, W, H);
+  const pts = [];
+  for (let y = 1; y < H - 1; y++) {
+    for (let x = 1; x < W - 1; x++) {
+      if (b[y * W + x]) pts.push([x, y]);
+    }
+  }
+  if (!pts.length) return null;
+
+  const nb = (x, y) => {
+    const o = [];
+    for (let j = -1; j <= 1; j++) {
+      for (let i = -1; i <= 1; i++) {
+        if ((i || j) && b[(y + j) * W + x + i]) o.push([x + i, y + j]);
+      }
+    }
+    return o;
+  };
+
+  const seen = new Uint8Array(W * H);
+  const path = [];
+  let left = pts.length;
+
+  while (left > 0) {
+    let start = null, bestScore = 1e9;
+    for (const p of pts) {
+      if (seen[p[1] * W + p[0]]) continue;
+      const deg = nb(p[0], p[1]).filter(q => !seen[q[1] * W + q[0]]).length;
+      const sc = p[1] + p[0] * 0.85 + (deg === 1 ? -40 : 0);
+      if (sc < bestScore) { bestScore = sc; start = p; }
+    }
+    if (!start) break;
+
+    let c = start;
+    seen[c[1] * W + c[0]] = 1;
+    left--;
+    path.push({ x: c[0], y: c[1], move: true });
+    let dir = [1, 0.3];
+
+    while (true) {
+      let best = null, bs = -9;
+      for (const q of nb(c[0], c[1])) {
+        if (seen[q[1] * W + q[0]]) continue;
+        const vx = q[0] - c[0], vy = q[1] - c[1];
+        const sc = (vx * dir[0] + vy * dir[1]) / Math.hypot(vx, vy);
+        if (sc > bs) { bs = sc; best = q; }
+      }
+      if (!best) break;
+      dir = [best[0] - c[0], best[1] - c[1]];
+      c = best;
+      seen[c[1] * W + c[0]] = 1;
+      left--;
+      path.push({ x: c[0], y: c[1], move: false });
+    }
+  }
+
+  return { text: txt, path, g, W, H, fs, box };
+}
+
+async function demo() {
+  const my = ++dtok;
+  pen.hidden = true;
+  clearCv();
+  try {
+    if (!PL || PL.text !== cur.text) {
+      const r = await plan();
+      if (!r || my !== dtok) return;
+      PL = r;
+    }
+    const { path, g, W, H, fs } = PL;
+    marks();
+    dotM();
+
+    const mask = document.createElement("canvas");
+    mask.width = W;
+    mask.height = H;
+    const mx = mask.getContext("2d");
+    mx.lineCap = "round";
+    mx.lineJoin = "round";
+    mx.lineWidth = Math.max(16, fs * 0.11);
+    mx.strokeStyle = "#000";
+
+    const revealed = document.createElement("canvas");
+    revealed.width = W;
+    revealed.height = H;
+    const rx = revealed.getContext("2d");
+
+    let k = 0;
+
+    const finishDemo = () => {
+      pen.hidden = true;
+      arrM();
+      setTimeout(() => {
+        if (my !== dtok) return;
+        marks();
+        if (recMode) drawRecOverlay();
+      }, 500);
+    };
+
+    const step = () => {
+      if (my !== dtok) return;
+      if (k >= path.length) {
+        finishDemo();
+        return;
+      }
+      const prev = k > 0 ? path[k - 1] : null;
+      const q = path[k++];
+
+      if (q.move || !prev) {
+        if (k > 1) {
+          dx.fillStyle = "#10b981";
+          dx.beginPath();
+          dx.arc(q.x, q.y, 5, 0, Math.PI * 2);
+          dx.fill();
+        }
+        mx.beginPath();
+        mx.moveTo(q.x, q.y);
+        mx.lineTo(q.x + 0.1, q.y + 0.1);
+        mx.stroke();
+      } else {
+        mx.beginPath();
+        mx.moveTo(prev.x, prev.y);
+        mx.lineTo(q.x, q.y);
+        mx.stroke();
+      }
+
+      rx.globalCompositeOperation = "source-over";
+      rx.clearRect(0, 0, W, H);
+      rx.drawImage(mask, 0, 0);
+      rx.globalCompositeOperation = "source-in";
+      rx.drawImage(g, 0, 0);
+
+      marks();
+      dotM();
+      dx.drawImage(revealed, 0, 0);
+
+      pen.hidden = false;
+      pen.style.left = q.x + "px";
+      pen.style.top = q.y + "px";
+
+      if (k < path.length) setTimeout(() => requestAnimationFrame(step), q.move && k > 1 ? 120 : 12);
+      else if (my === dtok) finishDemo();
+    };
+    step();
+  } catch (_) {
+    pen.hidden = true;
+  }
+}
+$("demo").onclick = demo;
+
+/* เริ่มต้นระบบ */
+fit();
+refreshBadges();
+addEventListener("resize", () => {
+  fit();
+  PL = null;
+  plan().then(r => { if (r) { PL = r; marks(); } });
+});
+$("gn").querySelector("button").click();
+</script>
+</body>
+</html>

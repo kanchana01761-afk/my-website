@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ฝึกเขียนภาษาเกาหลี</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&family=Gowun+Dodum&family=Nanum+Myeongjo:wght@400;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f7fb;--card:#fff;--ink:#1e293b;--muted:#64748b;--rule:#cbd5e1;
+  --btn:#1e293b;--btnt:#fff;--pen:#0f172a;--guide:#ef4444;
+  --mid:#10b981;--high:#f59e0b;--low:#6366f1;--other:#0ea5e9;
+  --th-font:"Gowun Dodum","Noto Sans KR","Malgun Gothic",sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--paper:#0f172a;--card:#1e293b;--ink:#f1f5f9;--muted:#94a3b8;--rule:#334155;--btn:#38bdf8;--btnt:#0f172a;--pen:#f8fafc;color-scheme:dark}
+}
+:root[data-theme="dark"]{--paper:#0f172a;--card:#1e293b;--ink:#f1f5f9;--muted:#94a3b8;--rule:#334155;--btn:#38bdf8;--btnt:#0f172a;--pen:#f8fafc;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 "Sarabun",system-ui,sans-serif}
+main{max-width:900px;margin:0 auto;padding:18px 16px 56px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+h1{font-size:26px;margin:0;line-height:1.25}
+.sub{color:var(--muted);font-size:15px;margin:4px 0 0}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill,.btn{font:inherit;font-size:14px;font-weight:600;background:var(--card);color:var(--ink);border:1.5px solid var(--rule);border-radius:10px;padding:6px 12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.pill select{font:inherit;color:var(--ink);background:transparent;border:none;font-weight:600;cursor:pointer;outline:none}
+.btn:hover{border-color:var(--btn)}
+.btn.main{background:var(--btn);color:var(--btnt);border-color:var(--btn)}
+button:focus-visible{outline:3px solid var(--other);outline-offset:2px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{font:inherit;font-size:15px;font-weight:600;padding:8px 14px;border:1.5px solid var(--rule);background:var(--card);color:var(--ink);border-radius:10px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--btn);color:var(--btnt);border-color:var(--btn)}
+.pad{background:var(--card);border:1.5px solid var(--rule);border-radius:16px;padding:18px;display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start;margin-bottom:18px}
+.stage{position:relative;width:330px;max-width:100%;aspect-ratio:1;border:2px solid var(--guide);border-radius:14px;overflow:hidden;background:var(--card);touch-action:none;flex-shrink:0}
+.lines{position:absolute;inset:0;pointer-events:none}
+.lines span{position:absolute;border:0 dashed var(--guide);opacity:.45}
+.lines span:nth-child(1){left:0;right:0;top:50%;border-top-width:1.5px}
+.lines span:nth-child(2){top:0;bottom:0;left:50%;border-left-width:1.5px}
+.lines span:nth-child(3),.lines span:nth-child(4){display:none}
+.stage.nolines .lines{display:none}
+.ghost{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--rule);opacity:.8;line-height:1;pointer-events:none;user-select:none;font-family:var(--th-font)}
+.ghost.off{opacity:0}
+#cv{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none}
+.info{flex:1;min-width:230px}
+.nav{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.pos{color:var(--muted);font-size:14px;min-width:60px;text-align:center}
+.big{font-size:64px;line-height:1.2;font-family:var(--th-font)}
+.nm{font-size:20px;font-weight:700}
+.dsc{color:var(--muted);margin:2px 0 10px}
+.badge{display:inline-block;font-size:13px;font-weight:700;color:#fff;border-radius:99px;padding:1px 10px;margin-bottom:8px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin:0 0 10px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px}
+.note{background:var(--card);border:1.5px solid var(--rule);border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:8px}
+.grid button{font-family:var(--th-font);font-size:28px;line-height:1.3;padding:6px 0;border:1.5px solid var(--rule);border-bottom-width:4px;border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer}
+.grid button.on{background:var(--btn);color:var(--btnt);border-color:var(--btn)}
+.grid button.g-mid{border-bottom-color:var(--mid)}.grid button.g-high{border-bottom-color:var(--high)}
+.grid button.g-low{border-bottom-color:var(--low)}.grid button.g-other{border-bottom-color:var(--other)}
+.grid.wide{grid-template-columns:repeat(auto-fill,minmax(78px,1fr))}
+.grid.wide button{font-size:24px}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div>
+      <h1>ฝึกเขียนภาษาเกาหลี</h1>
+      <p class="sub">คัดพยัญชนะ สระ พยางค์ และคำพื้นฐานภาษาเกาหลี (ฮันกึล) ด้วยนิ้วหรือเมาส์</p>
+    </div>
+    <div class="ctl">
+      <a class="btn" href="javascript:void(0)" id="backBtn">← กลับ</a>
+      <label class="pill"><span>แบบอักษร:</span>
+        <select id="fontSel">
+          <option value="'Gowun Dodum','Noto Sans KR','Malgun Gothic',sans-serif" selected>ตัวกลม</option>
+          <option value="'Noto Sans KR','Malgun Gothic',sans-serif">ตัวมาตรฐาน</option>
+          <option value="'Nanum Myeongjo','Batang',serif">ตัวมีเชิง</option>
+        </select>
+      </label>
+      <label class="pill"><span>เส้น:</span>
+        <select id="brushSel"><option value="6">เล็ก</option><option value="10" selected>กลาง</option><option value="15">หนา</option></select>
+      </label>
+      <button class="btn" id="lineBtn">ซ่อนเส้นช่วย</button>
+      <button class="btn" id="themeBtn">โหมดมืด</button>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist" id="tabs">
+    <button role="tab" data-t="c" aria-selected="true">พยัญชนะ (19)</button>
+    <button role="tab" data-t="v" aria-selected="false">สระ (21)</button>
+    <button role="tab" data-t="s" aria-selected="false">พยางค์</button>
+    <button role="tab" data-t="w" aria-selected="false">คำพื้นฐาน</button>
+  </div>
+
+  <section class="pad">
+    <div class="stage" id="stage">
+      <div class="lines" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div class="ghost" id="ghost"></div>
+      <canvas id="cv"></canvas>
+    </div>
+    <div class="info">
+      <div class="nav">
+        <button class="btn" id="prevBtn">◀ ก่อนหน้า</button>
+        <span class="pos" id="pos"></span>
+        <button class="btn" id="nextBtn">ถัดไป ▶</button>
+      </div>
+      <div class="big" id="big"></div>
+      <div class="nm" id="nm"></div>
+      <div class="dsc" id="dsc"></div>
+      <span class="badge" id="badge" hidden></span>
+      <div class="acts">
+        <button class="btn" id="undoBtn">↩ ย้อนขีด</button>
+        <button class="btn" id="clrBtn">ล้างกระดาน</button>
+        <button class="btn" id="ghBtn">ซ่อนตัวจาง</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="legend" class="legend"></div>
+  <div id="tip" class="note" hidden></div>
+  <div id="grid" class="grid"></div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+/* ---------- ข้อมูล ---------- */
+const CLS = { other: { label: "", color: "var(--other)" } };
+/* รูปแบบ: ตัวอักษร,โรมัน,คำอ่านไทยโดยประมาณ,รายละเอียด */
+const CONS_RAW = "ㄱ,g / k,ก,기역 (giyeok);ㄴ,n,น,니은 (nieun);ㄷ,d / t,ด / ท,디귿 (digeut);ㄹ,r / l,ร / ล,리을 (rieul);ㅁ,m,ม,미음 (mieum);ㅂ,b / p,บ / พ,비읍 (bieup);ㅅ,s,ซ,시옷 (siot);ㅇ,ng,ไม่ออกเสียงต้นพยางค์ / ง ท้ายพยางค์,이응 (ieung);ㅈ,j,จ,지읒 (jieut);ㅊ,ch,ช (เสียงหนัก),치읓 (chieut);ㅋ,k,ค (เสียงหนัก),키읔 (kieuk);ㅌ,t,ท (เสียงหนัก),티읕 (tieut);ㅍ,p,พ (เสียงหนัก),피읖 (pieup);ㅎ,h,ฮ,히읗 (hieut);ㄲ,kk,ก (เสียงตึง),쌍기역 (ssanggiyeok);ㄸ,tt,ต (เสียงตึง),쌍디귿 (ssangdigeut);ㅃ,pp,ป (เสียงตึง),쌍비읍 (ssangbieup);ㅆ,ss,ซ (เสียงตึง),쌍시옷 (ssangsiot);ㅉ,jj,จ (เสียงตึง),쌍지읒 (ssangjieut)";
+const VOW_RAW = "ㅏ,a,อา,สระพื้นฐาน;ㅑ,ya,ยา,สระพื้นฐาน;ㅓ,eo,ออ,สระพื้นฐาน;ㅕ,yeo,ยอ,สระพื้นฐาน;ㅗ,o,โอ,สระพื้นฐาน;ㅛ,yo,โย,สระพื้นฐาน;ㅜ,u,อู,สระพื้นฐาน;ㅠ,yu,ยู,สระพื้นฐาน;ㅡ,eu,อือ,สระพื้นฐาน;ㅣ,i,อี,สระพื้นฐาน;ㅐ,ae,แอ,สระประสม;ㅒ,yae,แย,สระประสม;ㅔ,e,เอ,สระประสม;ㅖ,ye,เย,สระประสม;ㅘ,wa,วา,สระประสม;ㅙ,wae,แว,สระประสม;ㅚ,oe,เว,สระประสม;ㅝ,wo,วอ,สระประสม;ㅞ,we,เว,สระประสม;ㅟ,wi,วี,สระประสม;ㅢ,ui,อึย,สระประสม";
+const SYL_RAW = "가,ga,กา,พยัญชนะ ㄱ + สระ ㅏ;나,na,นา,พยัญชนะ ㄴ + สระ ㅏ;다,da,ทา,พยัญชนะ ㄷ + สระ ㅏ;라,ra,รา,พยัญชนะ ㄹ + สระ ㅏ;마,ma,มา,พยัญชนะ ㅁ + สระ ㅏ;바,ba,พา,พยัญชนะ ㅂ + สระ ㅏ;사,sa,ซา,พยัญชนะ ㅅ + สระ ㅏ;아,a,อา,พยัญชนะ ㅇ + สระ ㅏ;자,ja,จา,พยัญชนะ ㅈ + สระ ㅏ;차,cha,ชา (เสียงหนัก),พยัญชนะ ㅊ + สระ ㅏ;카,ka,คา (เสียงหนัก),พยัญชนะ ㅋ + สระ ㅏ;타,ta,ทา (เสียงหนัก),พยัญชนะ ㅌ + สระ ㅏ;파,pa,พา (เสียงหนัก),พยัญชนะ ㅍ + สระ ㅏ;하,ha,ฮา,พยัญชนะ ㅎ + สระ ㅏ;아,a,อา,ㅇ + ㅏ;야,ya,ยา,ㅇ + ㅑ;어,eo,ออ,ㅇ + ㅓ;여,yeo,ยอ,ㅇ + ㅕ;오,o,โอ,ㅇ + ㅗ;요,yo,โย,ㅇ + ㅛ;우,u,อู,ㅇ + ㅜ;유,yu,ยู,ㅇ + ㅠ;으,eu,อือ,ㅇ + ㅡ;이,i,อี,ㅇ + ㅣ";
+const WORD_RAW = "안녕,annyeong,อันนยอง,สวัสดี;감사,gamsa,คัมซา,ขอบคุณ;사랑,sarang,ซารัง,ความรัก;물,mul,มุล,น้ำ;밥,bap,พับ,ข้าว / อาหาร;집,jip,ชิบ,บ้าน;학교,hakgyo,ฮักกโย,โรงเรียน;친구,chingu,ชินกู,เพื่อน;가족,gajok,คาโจก,ครอบครัว;한국,hanguk,ฮันกุก,เกาหลี;학생,haksaeng,ฮักเซง,นักเรียน;책,chaek,แช็ก,หนังสือ;나라,nara,นารา,ประเทศ;하늘,haneul,ฮานึล,ท้องฟ้า;바다,bada,พาดา,ทะเล";
+const parse = raw => raw.split(";").map(x => x.split(","));
+const sound = raw => parse(raw).map(([c, r, th, d]) => ({ t: c, name: r + "  ·  " + th, desc: d, cls: "other" }));
+const WORDS = parse(WORD_RAW).map(([c, r, th, m]) => ({ t: c, name: m + "  ·  " + r, desc: "อ่านว่า " + th + " (โดยประมาณ)", cls: "other" }));
+
+const TABS = {
+  c: { items: sound(CONS_RAW), grid: "grid", legend: "", tip: "พยัญชนะพื้นฐาน 14 ตัว และพยัญชนะคู่ 5 ตัว (ㄲ ㄸ ㅃ ㅆ ㅉ) ㅇ ที่ต้นพยางค์ไม่ออกเสียง ส่วนท้ายพยางค์ออกเสียง ง" },
+  v: { items: sound(VOW_RAW), grid: "grid", legend: "", tip: "สระพื้นฐาน 10 ตัว และสระประสม 11 ตัว เวลาเขียนจริงจะวางสระไว้ข้างหรือใต้พยัญชนะ" },
+  s: { items: sound(SYL_RAW), grid: "grid", legend: "", tip: "พยางค์เกาหลีเขียนรวมกันเป็นช่องสี่เหลี่ยม เขียนจากซ้ายไปขวา และบนลงล่าง" },
+  w: { items: WORDS, grid: "grid", legend: "", tip: "คำพื้นฐานที่ใช้บ่อย คำอ่านภาษาไทยเป็นการถอดเสียงโดยประมาณ" }
+};
+
+/* ---------- สถานะ ---------- */
+let tab = "c", idx = 0, strokes = [], cur = null, ghostOn = true;
+
+/* ---------- แสดงผล ---------- */
+function fontStack() { return $("fontSel").value; }
+function ghostSize(t) {
+  const n = [...t].length, w = $("stage").clientWidth;
+  return w * (n <= 1 ? 0.62 : n === 2 ? 0.46 : 0.34);
+}
+function show() {
+  const T = TABS[tab], it = T.items[idx];
+  const g = $("ghost");
+  g.textContent = it.t;
+  g.style.fontFamily = fontStack();
+  g.style.fontSize = ghostSize(it.t) + "px";
+  $("big").textContent = it.t;
+  $("big").style.fontFamily = fontStack();
+  $("nm").textContent = it.name;
+  $("dsc").textContent = it.desc;
+  const b = $("badge");
+  if (it.cls !== "other") { b.hidden = false; b.textContent = CLS[it.cls].label; b.style.background = CLS[it.cls].color; } else b.hidden = true;
+  $("pos").textContent = (idx + 1) + " / " + T.items.length;
+  document.querySelectorAll("#grid button").forEach((el, i) => el.classList.toggle("on", i === idx));
+  strokes = []; cur = null; redraw();
+}
+function build() {
+  const T = TABS[tab];
+  $("legend").innerHTML = T.legend;
+  const tip = $("tip");
+  tip.hidden = !T.tip; tip.textContent = T.tip;
+  const grid = $("grid");
+  grid.className = T.grid;
+  grid.textContent = "";
+  T.items.forEach((it, i) => {
+    const b = document.createElement("button");
+    b.textContent = it.t;
+    b.className = "g-" + it.cls;
+    b.title = it.name;
+    b.setAttribute("aria-label", it.name);
+    b.onclick = () => { idx = i; show(); };
+    grid.appendChild(b);
+  });
+  idx = 0; show();
+}
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => {
+  tab = b.dataset.t;
+  document.querySelectorAll("#tabs button").forEach(x => x.setAttribute("aria-selected", x === b ? "true" : "false"));
+  build();
+});
+function step(d) { const n = TABS[tab].items.length; idx = (idx + d + n) % n; show(); }
+$("prevBtn").onclick = () => step(-1);
+$("nextBtn").onclick = () => step(1);
+addEventListener("keydown", e => {
+  if (e.target.tagName === "SELECT") return;
+  if (e.key === "ArrowLeft") step(-1);
+  if (e.key === "ArrowRight") step(1);
+});
+
+/* ---------- กระดานเขียน ---------- */
+const cv = $("cv"), ctx = cv.getContext("2d");
+function fit() {
+  const r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+  cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
+  ctx.setTransform(d, 0, 0, d, 0, 0);
+  redraw();
+}
+function drawStroke(s, w, h, lw) {
+  ctx.beginPath();
+  if (s.length === 1) {
+    ctx.arc(s[0][0] * w, s[0][1] * h, lw / 2, 0, Math.PI * 2);
+    ctx.fill(); return;
+  }
+  ctx.moveTo(s[0][0] * w, s[0][1] * h);
+  for (let i = 1; i < s.length - 1; i++) {
+    const mx = (s[i][0] + s[i + 1][0]) / 2 * w, my = (s[i][1] + s[i + 1][1]) / 2 * h;
+    ctx.quadraticCurveTo(s[i][0] * w, s[i][1] * h, mx, my);
+  }
+  const l = s[s.length - 1];
+  ctx.lineTo(l[0] * w, l[1] * h);
+  ctx.stroke();
+}
+function redraw() {
+  const r = cv.getBoundingClientRect(), w = r.width, h = r.height;
+  ctx.clearRect(0, 0, w, h);
+  const col = getComputedStyle(document.documentElement).getPropertyValue("--pen").trim() || "#0f172a";
+  const lw = +$("brushSel").value * (w / 330);
+  ctx.strokeStyle = col; ctx.fillStyle = col;
+  ctx.lineWidth = lw; ctx.lineCap = "round"; ctx.lineJoin = "round";
+  strokes.forEach(s => drawStroke(s, w, h, lw));
+}
+const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
+cv.addEventListener("pointerdown", e => {
+  e.preventDefault();
+  cv.setPointerCapture(e.pointerId);
+  cur = [pt(e)]; strokes.push(cur); redraw();
+});
+cv.addEventListener("pointermove", e => { if (cur) { cur.push(pt(e)); redraw(); } });
+const end = () => { cur = null; };
+cv.addEventListener("pointerup", end);
+cv.addEventListener("pointercancel", end);
+$("clrBtn").onclick = () => { strokes = []; cur = null; redraw(); };
+$("undoBtn").onclick = () => { strokes.pop(); cur = null; redraw(); };
+$("brushSel").onchange = redraw;
+$("fontSel").onchange = show;
+$("ghBtn").onclick = () => {
+  ghostOn = !ghostOn;
+  $("ghost").classList.toggle("off", !ghostOn);
+  $("ghBtn").textContent = ghostOn ? "ซ่อนตัวจาง" : "แสดงตัวจาง";
+};
+$("lineBtn").onclick = () => {
+  const s = $("stage"); s.classList.toggle("nolines");
+  $("lineBtn").textContent = s.classList.contains("nolines") ? "แสดงเส้นช่วย" : "ซ่อนเส้นช่วย";
+};
+$("themeBtn").onclick = () => {
+  const root = document.documentElement;
+  const dark = root.getAttribute("data-theme") === "dark" ||
+    (!root.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
+  root.setAttribute("data-theme", dark ? "light" : "dark");
+  $("themeBtn").textContent = dark ? "โหมดมืด" : "โหมดสว่าง";
+  redraw();
+};
+$("backBtn").onclick = e => {
+  e.preventDefault();
+  location.href = /[?&]from=ex\b/.test(location.search) ? "exercises.html" : "join.html";
+};
+if (matchMedia("(prefers-color-scheme: dark)").matches) $("themeBtn").textContent = "โหมดสว่าง";
+addEventListener("resize", () => { fit(); $("ghost").style.fontSize = ghostSize(TABS[tab].items[idx].t) + "px"; });
+
+fit();
+build();
+</script>
+</body>
+</html>

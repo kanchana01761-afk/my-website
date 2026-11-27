@@ -1,0 +1,19 @@
+แก้ใน app.js (ของคุณที่ใช้งานอยู่) 1 จุด: ตัวจัดการปุ่ม "เริ่มเกม" ในหน้าสร้าง (ค้นหา  [data-s]  )
+
+--- โค้ดเดิม ---
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=async()=>{const q=quizzes.find(q=>q.id==b.dataset.s);let pin,error;
+    for(let t=0;t<5;t++){pin=String(Math.floor(100000+Math.random()*900000));
+      ({error}=await sb.from('rooms').insert({pin,quiz_id:q.id,title:q.title,questions:q.qs}));
+      if(!error||error.code!='23505')break}
+
+--- เปลี่ยนเป็น ---
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=async()=>{const q=quizzes.find(q=>q.id==b.dataset.s);let pin,error;
+    /* ถ้าควิซนี้อยู่ในคอร์ส ใช้รหัสคอร์สเป็น PIN เกม (ห้องเกมเก่าของครูที่ใช้รหัสนี้อยู่จะถูกแทนที่) */
+    const cr=await sb.from('courses').select('code,items'),cc=((cr.data)||[]).find(c=>(c.items||[]).some(x=>x.t=='quiz'&&x.id==q.id));
+    if(cc){await sb.from('rooms').delete().eq('pin',cc.code).is('course_id',null);
+      ({error}=await sb.from('rooms').insert({pin:cc.code,quiz_id:q.id,title:q.title,questions:q.qs}));if(!error)pin=cc.code}
+    if(!pin)for(let t=0;t<5;t++){pin=String(Math.floor(100000+Math.random()*900000));
+      ({error}=await sb.from('rooms').insert({pin,quiz_id:q.id,title:q.title,questions:q.qs}));
+      if(!error||error.code!='23505')break}
+
+ส่วนที่เหลือของฟังก์ชัน (if(error)return toast('สร้างห้องไม่สำเร็จ...'); hostPin=pin; ...) ไม่ต้องแก้
